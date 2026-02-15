@@ -3,710 +3,994 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Built for Evan Ekstein | AI-Powered Real Estate Tools</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<title>Built for Evan Ekstein</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ===== GLOBAL RESET & BASE ===== */
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;font-size:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ease:cubic-bezier(.4,0,.2,1)}
+html{scroll-behavior:smooth}
 body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#fff;overflow-x:hidden}
-.hidden{display:none!important}
 
-/* ===== NAVIGATION ===== */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,10,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;transition:all 0.3s}
-nav .logo{font-family:'Space Mono',monospace;font-size:0.85rem;color:#00ff88;letter-spacing:2px}
-nav ul{list-style:none;display:flex;gap:1.5rem}
-nav ul li a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.8rem;font-weight:500;letter-spacing:0.5px;transition:color 0.3s;text-transform:uppercase}
-nav ul li a:hover{color:#fff}
-@media(max-width:768px){nav ul{display:none}}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px);background:rgba(10,10,10,.8);border-bottom:1px solid rgba(255,255,255,.06);transition:all .3s var(--ease)}
+nav .logo{font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.7)}
+nav .nav-links{display:flex;gap:28px}
+nav .nav-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s}
+nav .nav-links a:hover{color:#fff}
 
-/* ===== HERO SECTION ===== */
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(0,255,136,0.06) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(0,136,255,0.04) 0%,transparent 50%);animation:heroPulse 8s ease-in-out infinite}
-@keyframes heroPulse{0%,100%{opacity:0.8}50%{opacity:1}}
-.hero-badge{display:inline-block;padding:0.4rem 1rem;border:1px solid rgba(0,255,136,0.3);border-radius:100px;font-size:0.75rem;color:#00ff88;letter-spacing:2px;text-transform:uppercase;margin-bottom:2rem;font-family:'Space Mono',monospace;animation:fadeUp 0.8s ease}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:700;line-height:1.1;margin-bottom:1.5rem;animation:fadeUp 0.8s ease 0.1s both}
-.hero h1 span{background:linear-gradient(135deg,#00ff88,#00aaff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{font-size:1.15rem;color:rgba(255,255,255,0.5);max-width:600px;line-height:1.7;animation:fadeUp 0.8s ease 0.2s both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 40px 80px;position:relative}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(99,102,241,.08) 0%,transparent 70%);pointer-events:none}
+.hero-label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:24px;font-weight:500}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,64px);font-weight:700;line-height:1.1;margin-bottom:24px;max-width:700px}
+.hero h1 span{background:linear-gradient(135deg,#6366f1,#8b5cf6,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:18px;color:rgba(255,255,255,.5);max-width:540px;line-height:1.7;font-weight:300}
+.hero-cta{margin-top:48px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.hero-cta a{padding:14px 32px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;transition:all .3s var(--ease)}
+.hero-cta .primary{background:#6366f1;color:#fff}
+.hero-cta .primary:hover{background:#4f46e5;transform:translateY(-1px)}
+.hero-cta .secondary{border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7)}
+.hero-cta .secondary:hover{border-color:rgba(255,255,255,.3);color:#fff}
 
-/* ===== TOOL CARDS GRID ===== */
-.tools-grid{padding:4rem 2rem;max-width:1200px;margin:0 auto}
-.tools-grid h2{text-align:center;font-family:'Space Mono',monospace;font-size:0.8rem;color:#00ff88;letter-spacing:3px;text-transform:uppercase;margin-bottom:3rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
-.card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:2rem;cursor:pointer;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden}
-.card:hover{transform:translateY(-4px);border-color:rgba(0,255,136,0.2);background:rgba(255,255,255,0.05)}
-.card-icon{font-size:2rem;margin-bottom:1rem}
-.card h3{font-size:1.1rem;font-weight:600;margin-bottom:0.5rem}
-.card p{font-size:0.85rem;color:rgba(255,255,255,0.4);line-height:1.6}
-.card .card-style{position:absolute;top:1rem;right:1rem;font-size:0.6rem;color:rgba(255,255,255,0.2);text-transform:uppercase;letter-spacing:1px;font-family:'Space Mono',monospace}
+/* TOOL CARDS */
+.tools-grid{padding:0 40px 100px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.tool-card{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:32px;cursor:pointer;transition:all .3s var(--ease);position:relative;overflow:hidden}
+.tool-card:hover{border-color:rgba(255,255,255,.15);transform:translateY(-2px)}
+.tool-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .3s}
+.tool-card:hover::before{opacity:1}
+.tool-card:nth-child(1)::before{background:linear-gradient(90deg,#22c55e,#4ade80)}
+.tool-card:nth-child(2)::before{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.tool-card:nth-child(3)::before{background:linear-gradient(90deg,#6366f1,#818cf8)}
+.tool-card:nth-child(4)::before{background:linear-gradient(90deg,#ef4444,#f87171)}
+.tool-card:nth-child(5)::before{background:linear-gradient(90deg,#8b5cf6,#a78bfa)}
+.tool-card .tc-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.3);margin-bottom:16px}
+.tool-card h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.tool-card p{font-size:14px;color:rgba(255,255,255,.45);line-height:1.6}
 
-/* ===== SECTION BASE ===== */
-.tool-section{min-height:100vh;padding:6rem 2rem;position:relative;opacity:0;transform:translateY(30px);transition:all 0.8s cubic-bezier(0.4,0,0.2,1)}
-.tool-section.visible{opacity:1;transform:translateY(0)}
-.section-back{position:absolute;top:2rem;left:2rem;background:none;border:1px solid rgba(255,255,255,0.15);color:#fff;padding:0.5rem 1rem;border-radius:8px;cursor:pointer;font-size:0.8rem;font-family:'Inter',sans-serif;transition:all 0.3s;z-index:10}
-.section-back:hover{background:rgba(255,255,255,0.1)}
+/* SECTIONS */
+.tool-section{min-height:100vh;padding:100px 40px;position:relative}
+.section-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:500;margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,42px);font-weight:700;margin-bottom:16px}
+.section-desc{font-size:16px;color:rgba(255,255,255,.5);max-width:600px;line-height:1.7;margin-bottom:48px}
 
-/* ===== TOOL 1: PORTFOLIO ANALYTICS — BLOOMBERG TERMINAL ===== */
-#tool-portfolio{background:#0d0d0d;font-family:'Space Mono',monospace}
-#tool-portfolio .terminal-header{text-align:center;margin-bottom:3rem;padding-top:2rem}
-#tool-portfolio .terminal-header h2{font-size:1.5rem;color:#ff8800;text-transform:uppercase;letter-spacing:4px}
-#tool-portfolio .terminal-header p{color:#666;font-size:0.75rem;margin-top:0.5rem}
-.bloomberg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;max-width:1400px;margin:0 auto}
-.bb-card{background:#111;border:1px solid #222;padding:1.25rem;position:relative}
-.bb-card .bb-title{font-size:0.65rem;color:#ff8800;text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
-.bb-card .bb-title .live{color:#00ff88;font-size:0.6rem;animation:blink 1.5s infinite}
-@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0.3}}
-.bb-metric{font-size:2rem;color:#00ff88;font-weight:700;margin-bottom:0.25rem}
-.bb-metric.negative{color:#ff4444}
-.bb-sublabel{font-size:0.7rem;color:#555}
-.bb-table{width:100%;border-collapse:collapse;font-size:0.7rem}
-.bb-table th{color:#ff8800;text-align:left;padding:0.5rem 0.25rem;border-bottom:1px solid #222;font-weight:400}
-.bb-table td{color:#aaa;padding:0.4rem 0.25rem;border-bottom:1px solid #1a1a1a}
-.bb-table td.positive{color:#00ff88}
-.bb-table td.negative{color:#ff4444}
-.bb-chart-container{height:200px;position:relative}
-.bb-input-row{display:flex;gap:0.5rem;margin-top:1rem}
-.bb-input-row select,.bb-input-row input{background:#1a1a1a;border:1px solid #333;color:#00ff88;padding:0.4rem 0.6rem;font-family:'Space Mono',monospace;font-size:0.7rem;flex:1}
-.bb-input-row button{background:#ff8800;color:#000;border:none;padding:0.4rem 1rem;font-family:'Space Mono',monospace;font-size:0.7rem;cursor:pointer;font-weight:700}
+/* ===== TOOL 1: PORTFOLIO QUERY — TERMINAL STYLE ===== */
+#portfolio{background:#0a0f0a}
+#portfolio .section-label{color:#4ade80}
+.terminal-container{max-width:900px;margin:0 auto;background:#0d1117;border:1px solid #1a2a1a;border-radius:12px;overflow:hidden;box-shadow:0 0 60px rgba(34,197,94,.06)}
+.terminal-header{background:#161b22;padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1a2a1a}
+.terminal-dot{width:10px;height:10px;border-radius:50%}
+.terminal-dot:nth-child(1){background:#f85149}
+.terminal-dot:nth-child(2){background:#d29922}
+.terminal-dot:nth-child(3){background:#3fb950}
+.terminal-header span{font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(255,255,255,.4);margin-left:12px}
+.terminal-body{padding:24px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.8;min-height:400px;max-height:500px;overflow-y:auto}
+.terminal-body::-webkit-scrollbar{width:6px}
+.terminal-body::-webkit-scrollbar-thumb{background:#1a2a1a;border-radius:3px}
+.t-line{margin-bottom:4px;opacity:0;animation:tFadeIn .3s forwards}
+@keyframes tFadeIn{to{opacity:1}}
+.t-prompt{color:#4ade80}.t-user{color:#e6edf3}.t-dim{color:#484f58}.t-accent{color:#58a6ff}.t-warn{color:#d29922}.t-val{color:#a5d6ff}
+.t-response{color:#8b949e;padding-left:0;margin:8px 0}
+.t-response strong{color:#c9d1d9;font-weight:500}
+.t-bar{display:inline-block;height:4px;border-radius:2px;margin-right:4px}
+.terminal-input-row{display:flex;align-items:center;gap:8px;margin-top:12px;border-top:1px solid #1a2a1a;padding-top:16px}
+.terminal-input-row .t-prompt-static{color:#4ade80;font-family:'JetBrains Mono',monospace;font-size:13px;white-space:nowrap}
+#portfolioInput{background:none;border:none;color:#e6edf3;font-family:'JetBrains Mono',monospace;font-size:13px;flex:1;outline:none;caret-color:#4ade80}
+#portfolioInput::placeholder{color:#484f58}
+.typing-cursor{display:inline-block;width:7px;height:15px;background:#4ade80;animation:blink 1s step-end infinite;vertical-align:text-bottom;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.suggested-queries{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;max-width:900px;margin-left:auto;margin-right:auto}
+.sq-chip{padding:8px 14px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.15);border-radius:20px;font-size:12px;color:#4ade80;cursor:pointer;transition:all .2s;font-family:'JetBrains Mono',monospace}
+.sq-chip:hover{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.3)}
 
-/* ===== TOOL 2: DEAL ANALYZER — APPLE MINIMAL ===== */
-#tool-deals{background:#fafafa;color:#1d1d1f}
-#tool-deals .deal-container{max-width:800px;margin:0 auto;padding-top:2rem}
-#tool-deals h2{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:600;text-align:center;margin-bottom:0.5rem;color:#1d1d1f}
-#tool-deals .deal-subtitle{text-align:center;color:#86868b;font-size:1rem;margin-bottom:3rem}
-.deal-form{display:grid;gap:1.5rem;margin-bottom:3rem}
-.deal-field label{display:block;font-size:0.8rem;color:#86868b;margin-bottom:0.5rem;font-weight:500}
-.deal-field input,.deal-field select{width:100%;padding:1rem;border:1px solid #e5e5e5;border-radius:12px;font-size:1rem;font-family:'Inter',sans-serif;background:#fff;color:#1d1d1f;transition:border 0.3s;outline:none}
-.deal-field input:focus,.deal-field select:focus{border-color:#0071e3}
-.deal-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.deal-btn{width:100%;padding:1rem;background:#0071e3;color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.3s}
-.deal-btn:hover{background:#0077ED;transform:scale(1.01)}
-.deal-results{background:#fff;border-radius:20px;padding:2rem;box-shadow:0 2px 20px rgba(0,0,0,0.06)}
-.deal-results h3{font-size:1.1rem;font-weight:600;margin-bottom:1.5rem;color:#1d1d1f}
-.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem}
-.result-item{text-align:center;padding:1.5rem;background:#f5f5f7;border-radius:16px}
-.result-item .result-value{font-size:1.8rem;font-weight:700;color:#1d1d1f;margin-bottom:0.25rem}
-.result-item .result-value.good{color:#30d158}
-.result-item .result-value.warn{color:#ff9f0a}
-.result-item .result-value.bad{color:#ff453a}
-.result-item .result-label{font-size:0.75rem;color:#86868b;text-transform:uppercase;letter-spacing:0.5px}
-.result-verdict{margin-top:2rem;padding:1.5rem;border-radius:16px;text-align:center;font-weight:600;font-size:1.1rem}
-.result-verdict.pass{background:rgba(48,209,88,0.1);color:#30d158}
-.result-verdict.caution{background:rgba(255,159,10,0.1);color:#ff9f0a}
-.result-verdict.fail{background:rgba(255,69,58,0.1);color:#ff453a}
+/* ===== TOOL 2: MARKET INTELLIGENCE — BLOOMBERG STYLE ===== */
+#market{background:#0c0c0e}
+#market .section-label{color:#f59e0b}
+.bloomberg{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1a1a1e;border:1px solid #2a2a2e;border-radius:12px;overflow:hidden}
+.bb-panel{background:#111114;padding:20px}
+.bb-panel-title{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#f59e0b;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.bb-panel-title .bb-live{width:6px;height:6px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.bb-source{padding:12px;border:1px solid #2a2a2e;border-radius:8px;margin-bottom:8px;font-size:12px;transition:border-color .3s}
+.bb-source:hover{border-color:#f59e0b40}
+.bb-source-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.bb-source-tag{font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 6px;border-radius:3px;text-transform:uppercase;letter-spacing:1px}
+.tag-mls{background:rgba(34,197,94,.15);color:#4ade80}
+.tag-reddit{background:rgba(255,69,0,.15);color:#ff6b35}
+.tag-news{background:rgba(99,102,241,.15);color:#818cf8}
+.tag-zoning{background:rgba(245,158,11,.15);color:#fbbf24}
+.tag-permits{background:rgba(236,72,153,.15);color:#f472b6}
+.bb-source-time{font-family:'JetBrains Mono',monospace;font-size:9px;color:#484f58}
+.bb-source p{color:#8b949e;line-height:1.5;font-size:12px}
+.bb-synthesis{grid-column:1/-1;background:#111114;padding:28px;border-top:2px solid #f59e0b30}
+.bb-synthesis-text{font-size:15px;line-height:1.8;color:#c9d1d9}
+.bb-synthesis-text .highlight{background:rgba(245,158,11,.12);padding:2px 4px;border-radius:3px;color:#fbbf24}
+.bb-neighborhood-select{display:flex;gap:8px;margin-bottom:20px}
+.bb-nb-btn{padding:8px 16px;background:#1a1a1e;border:1px solid #2a2a2e;border-radius:6px;color:#8b949e;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .2s}
+.bb-nb-btn.active,.bb-nb-btn:hover{border-color:#f59e0b;color:#f59e0b;background:#f59e0b10}
+.bb-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.bb-metric{text-align:center;padding:12px;background:#0c0c0e;border-radius:6px}
+.bb-metric-val{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:#e6edf3}
+.bb-metric-label{font-size:10px;color:#484f58;margin-top:4px;text-transform:uppercase;letter-spacing:1px}
+.bb-metric-delta{font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:2px}
+.delta-up{color:#4ade80}
+.delta-down{color:#f85149}
 
-/* ===== TOOL 3: TENANT MANAGER — GLASSMORPHISM ===== */
-#tool-tenants{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);min-height:100vh}
-#tool-tenants .tenant-container{max-width:1100px;margin:0 auto;padding-top:2rem}
-#tool-tenants h2{font-size:2rem;font-weight:700;text-align:center;margin-bottom:0.5rem;color:#fff}
-#tool-tenants .tenant-subtitle{text-align:center;color:rgba(255,255,255,0.5);margin-bottom:3rem}
-.glass-card{background:rgba(255,255,255,0.07);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:1.5rem;margin-bottom:1.5rem}
-.glass-card h3{color:rgba(255,255,255,0.9);font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
-.tenant-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
-.stat-glass{background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:1.25rem;text-align:center}
-.stat-glass .stat-num{font-size:2rem;font-weight:700;background:linear-gradient(135deg,#00ff88,#00aaff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.stat-glass .stat-label{font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.25rem;text-transform:uppercase;letter-spacing:0.5px}
-.tenant-table{width:100%;border-collapse:collapse}
-.tenant-table th{text-align:left;padding:0.75rem;font-size:0.7rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,0.08)}
-.tenant-table td{padding:0.75rem;font-size:0.85rem;border-bottom:1px solid rgba(255,255,255,0.04);color:rgba(255,255,255,0.8)}
-.tenant-table tr:hover{background:rgba(255,255,255,0.03)}
-.status-badge{padding:0.2rem 0.6rem;border-radius:100px;font-size:0.7rem;font-weight:600}
-.status-badge.active{background:rgba(0,255,136,0.15);color:#00ff88}
-.status-badge.expiring{background:rgba(255,159,10,0.15);color:#ff9f0a}
-.status-badge.overdue{background:rgba(255,69,58,0.15);color:#ff453a}
-.tenant-actions{display:flex;gap:0.5rem;margin-top:1rem}
-.tenant-actions button{padding:0.5rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#fff;font-size:0.8rem;cursor:pointer;transition:all 0.3s;font-family:'Inter',sans-serif}
-.tenant-actions button:hover{background:rgba(255,255,255,0.12)}
-.tenant-actions button.primary{background:linear-gradient(135deg,#00ff88,#00aaff);color:#000;border:none;font-weight:600}
+/* ===== TOOL 3: DOCUMENT INTELLIGENCE — APPLE MINIMAL ===== */
+#documents{background:#fafafa;color:#1d1d1f}
+#documents .section-label{color:#6366f1}
+#documents .section-title{color:#1d1d1f}
+#documents .section-desc{color:rgba(0,0,0,.5)}
+.doc-container{max-width:960px;margin:0 auto}
+.doc-demo{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.doc-before{background:#fff;border-radius:16px;padding:32px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.04)}
+.doc-before-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #f0f0f0}
+.doc-pdf-icon{width:40px;height:48px;background:linear-gradient(135deg,#ef4444,#dc2626);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700}
+.doc-before-header .doc-file-info h4{font-size:14px;font-weight:600;color:#1d1d1f}
+.doc-before-header .doc-file-info p{font-size:12px;color:rgba(0,0,0,.4)}
+.doc-page-preview{background:#f5f5f7;border-radius:8px;padding:16px;margin-bottom:8px;font-size:11px;color:rgba(0,0,0,.35);line-height:1.8;max-height:280px;overflow:hidden;position:relative}
+.doc-page-preview::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(transparent,#f5f5f7)}
+.doc-page-count{text-align:center;font-size:12px;color:rgba(0,0,0,.3);margin-top:12px;font-weight:500}
+.doc-after{position:relative}
+.doc-analysis{background:#fff;border-radius:16px;padding:32px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.04)}
+.doc-analysis-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.doc-analysis-header h4{font-size:16px;font-weight:600}
+.doc-analysis-badge{font-size:11px;padding:4px 10px;background:#6366f110;color:#6366f1;border-radius:12px;font-weight:500}
+.doc-finding{padding:16px 0;border-bottom:1px solid #f0f0f0}
+.doc-finding:last-child{border:none}
+.doc-finding-severity{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.severity-high{background:#ef4444}
+.severity-medium{background:#f59e0b}
+.severity-low{background:#22c55e}
+.doc-finding h5{font-size:14px;font-weight:600;color:#1d1d1f;display:inline}
+.doc-finding p{font-size:13px;color:rgba(0,0,0,.55);line-height:1.6;margin-top:6px}
+.doc-finding .citation{font-size:11px;color:#6366f1;font-weight:500;margin-top:4px}
+.doc-action-items{margin-top:24px;padding:20px;background:#f5f5f7;border-radius:12px}
+.doc-action-items h5{font-size:13px;font-weight:600;margin-bottom:12px;color:#1d1d1f}
+.doc-action-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:13px;color:rgba(0,0,0,.6)}
+.doc-action-item .action-bullet{width:18px;height:18px;border:2px solid #6366f1;border-radius:4px;flex-shrink:0;margin-top:1px}
+.doc-drop-zone{border:2px dashed rgba(99,102,241,.2);border-radius:16px;padding:40px;text-align:center;margin-top:32px;transition:all .3s;cursor:pointer}
+.doc-drop-zone:hover{border-color:rgba(99,102,241,.4);background:rgba(99,102,241,.02)}
+.doc-drop-zone p{font-size:14px;color:rgba(0,0,0,.4)}
+.doc-drop-zone .drop-label{font-size:12px;color:rgba(0,0,0,.25);margin-top:8px}
+.doc-tabs{display:flex;gap:4px;margin-bottom:32px;background:#f0f0f0;border-radius:10px;padding:4px;max-width:480px}
+.doc-tab{padding:10px 20px;border-radius:8px;font-size:13px;font-weight:500;color:rgba(0,0,0,.4);cursor:pointer;transition:all .2s;flex:1;text-align:center}
+.doc-tab.active{background:#fff;color:#1d1d1f;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 
-/* ===== TOOL 4: MARKET INTELLIGENCE — DASHBOARD DARK ===== */
-#tool-market{background:#111827;color:#e5e7eb}
-#tool-market .market-container{max-width:1200px;margin:0 auto;padding-top:2rem}
-#tool-market h2{font-size:1.8rem;font-weight:700;margin-bottom:0.5rem}
-#tool-market .market-subtitle{color:#6b7280;margin-bottom:2rem}
-.market-controls{display:flex;gap:0.75rem;margin-bottom:2rem;flex-wrap:wrap}
-.market-controls button{padding:0.5rem 1rem;border-radius:8px;border:1px solid #374151;background:#1f2937;color:#9ca3af;font-size:0.8rem;cursor:pointer;transition:all 0.3s;font-family:'Inter',sans-serif}
-.market-controls button.active{background:#3b82f6;color:#fff;border-color:#3b82f6}
-.market-grid{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem}
-@media(max-width:900px){.market-grid{grid-template-columns:1fr}}
-.market-card{background:#1f2937;border:1px solid #374151;border-radius:12px;padding:1.5rem}
-.market-card h3{font-size:0.85rem;color:#9ca3af;font-weight:500;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between}
-.market-card h3 span{font-size:0.7rem;color:#6b7280}
-.market-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem}
-.kpi-item{background:#111827;border-radius:8px;padding:1rem}
-.kpi-item .kpi-val{font-size:1.5rem;font-weight:700;color:#f9fafb}
-.kpi-item .kpi-change{font-size:0.75rem;margin-top:0.25rem}
-.kpi-item .kpi-change.up{color:#34d399}
-.kpi-item .kpi-change.down{color:#f87171}
-.kpi-item .kpi-label{font-size:0.7rem;color:#6b7280;margin-top:0.5rem;text-transform:uppercase;letter-spacing:0.5px}
-.market-chart-wrap{height:250px;position:relative}
-.hood-list{list-style:none}
-.hood-list li{display:flex;justify-content:space-between;align-items:center;padding:0.75rem 0;border-bottom:1px solid #374151;font-size:0.85rem}
-.hood-list li:last-child{border:none}
-.hood-rank{color:#6b7280;font-size:0.75rem;width:20px}
-.hood-name{flex:1;margin-left:0.5rem}
-.hood-val{color:#34d399;font-weight:600}
+/* ===== TOOL 4: PROACTIVE ALERTS — DARK DASHBOARD ===== */
+#alerts{background:#0f1117}
+#alerts .section-label{color:#ef4444}
+.alerts-container{max-width:800px;margin:0 auto}
+.alert-feed{display:flex;flex-direction:column;gap:12px}
+.alert-item{background:#161922;border:1px solid #1e2230;border-radius:12px;padding:20px;position:relative;overflow:hidden;opacity:0;transform:translateY(10px);transition:all .4s var(--ease)}
+.alert-item.visible{opacity:1;transform:translateY(0)}
+.alert-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.alert-item.alert-opportunity::before{background:#22c55e}
+.alert-item.alert-action::before{background:#f59e0b}
+.alert-item.alert-risk::before{background:#ef4444}
+.alert-item.alert-insight::before{background:#6366f1}
+.alert-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.alert-type{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.type-opportunity{background:rgba(34,197,94,.1);color:#4ade80}
+.type-action{background:rgba(245,158,11,.1);color:#fbbf24}
+.type-risk{background:rgba(239,68,68,.1);color:#f87171}
+.type-insight{background:rgba(99,102,241,.1);color:#818cf8}
+.alert-time{font-family:'JetBrains Mono',monospace;font-size:11px;color:#484f58}
+.alert-content h4{font-size:15px;font-weight:600;color:#e6edf3;margin-bottom:6px}
+.alert-content p{font-size:13px;color:#8b949e;line-height:1.6}
+.alert-actions{display:flex;gap:8px;margin-top:14px}
+.alert-btn{padding:7px 14px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;border:none}
+.alert-btn-primary{background:rgba(99,102,241,.15);color:#818cf8}
+.alert-btn-primary:hover{background:rgba(99,102,241,.25)}
+.alert-btn-secondary{background:rgba(255,255,255,.05);color:#8b949e}
+.alert-btn-secondary:hover{background:rgba(255,255,255,.1)}
+.alert-status-bar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#161922;border:1px solid #1e2230;border-radius:10px;margin-bottom:24px;font-size:12px}
+.alert-status-bar .asb-left{display:flex;align-items:center;gap:12px;color:#8b949e}
+.asb-dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite}
+.asb-counts{display:flex;gap:16px}
+.asb-count{font-family:'JetBrains Mono',monospace;color:#484f58}
+.asb-count span{color:#e6edf3;font-weight:500}
 
-/* ===== TOOL 5: CLIENT MATCHMAKER — GRADIENT MESH ===== */
-#tool-matchmaker{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);min-height:100vh}
-#tool-matchmaker .match-container{max-width:900px;margin:0 auto;padding-top:2rem}
-#tool-matchmaker h2{font-size:2.2rem;font-weight:700;text-align:center;margin-bottom:0.5rem;background:linear-gradient(135deg,#f093fb,#f5576c,#4facfe);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-#tool-matchmaker .match-subtitle{text-align:center;color:rgba(255,255,255,0.4);margin-bottom:3rem}
-.match-form{background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:2rem;margin-bottom:2rem}
-.match-form h3{color:#fff;font-size:1rem;margin-bottom:1.5rem}
-.match-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
-@media(max-width:600px){.match-row{grid-template-columns:1fr}}
-.match-field label{display:block;font-size:0.75rem;color:rgba(255,255,255,0.4);margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.5px}
-.match-field input,.match-field select{width:100%;padding:0.75rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:#fff;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;transition:border 0.3s}
-.match-field input:focus,.match-field select:focus{border-color:rgba(245,87,108,0.5)}
-.match-field select option{background:#1a1a2e;color:#fff}
-.match-btn{width:100%;padding:1rem;background:linear-gradient(135deg,#f093fb,#f5576c);border:none;border-radius:14px;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.3s;margin-top:0.5rem}
-.match-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,87,108,0.3)}
-.match-results{display:grid;gap:1rem}
-.match-card{background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:1.5rem;transition:all 0.4s;position:relative;overflow:hidden}
-.match-card:hover{background:rgba(255,255,255,0.08);transform:translateY(-2px)}
-.match-score{position:absolute;top:1.5rem;right:1.5rem;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem}
-.match-score.high{background:rgba(0,255,136,0.15);color:#00ff88}
-.match-score.med{background:rgba(255,159,10,0.15);color:#ff9f0a}
-.match-card h4{font-size:1.1rem;margin-bottom:0.5rem;color:#fff}
-.match-card .match-addr{color:rgba(255,255,255,0.4);font-size:0.85rem;margin-bottom:1rem}
-.match-details{display:flex;gap:1.5rem;flex-wrap:wrap}
-.match-detail{font-size:0.8rem;color:rgba(255,255,255,0.6)}
-.match-detail strong{color:#fff}
+/* ===== TOOL 5: DEAL MEMO — EDITORIAL ===== */
+#memo{background:#111114}
+#memo .section-label{color:#a78bfa}
+.memo-container{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:360px 1fr;gap:40px;align-items:start}
+.memo-input-panel{background:#1a1a1e;border:1px solid #2a2a2e;border-radius:16px;padding:28px;position:sticky;top:100px}
+.memo-input-panel h4{font-size:15px;font-weight:600;margin-bottom:20px;color:#e6edf3}
+.memo-field{margin-bottom:16px}
+.memo-field label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#484f58;display:block;margin-bottom:6px;font-weight:500}
+.memo-field input,.memo-field select{width:100%;padding:10px 14px;background:#111114;border:1px solid #2a2a2e;border-radius:8px;color:#e6edf3;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
+.memo-field input:focus,.memo-field select:focus{border-color:#8b5cf6}
+.memo-field input::placeholder{color:#484f58}
+.memo-generate-btn{width:100%;padding:14px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:'Inter',sans-serif}
+.memo-generate-btn:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(99,102,241,.3)}
+.memo-output{background:#fafafa;border-radius:16px;padding:48px;color:#1d1d1f;min-height:600px;position:relative;overflow:hidden}
+.memo-output.generating::before{content:'';position:absolute;top:0;left:0;width:30%;height:2px;background:linear-gradient(90deg,transparent,#6366f1,transparent);animation:memoScan 1.5s ease-in-out infinite}
+@keyframes memoScan{0%{left:-30%}100%{left:100%}}
+.memo-letterhead{text-align:center;padding-bottom:32px;margin-bottom:32px;border-bottom:2px solid #1d1d1f}
+.memo-letterhead h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#1d1d1f}
+.memo-letterhead p{font-size:12px;color:rgba(0,0,0,.4);margin-top:4px;letter-spacing:1px;text-transform:uppercase}
+.memo-section{margin-bottom:28px}
+.memo-section h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:#1d1d1f;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #e5e5e5}
+.memo-section p{font-size:14px;color:rgba(0,0,0,.65);line-height:1.8}
+.memo-section .memo-metric-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.memo-section .memo-metric-row .label{color:rgba(0,0,0,.5)}
+.memo-section .memo-metric-row .value{font-weight:600;color:#1d1d1f}
+.memo-rec{padding:20px;background:#6366f108;border-left:3px solid #6366f1;border-radius:0 8px 8px 0;margin-top:16px}
+.memo-rec p{font-size:14px;color:rgba(0,0,0,.7);line-height:1.8}
+.memo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:500px;text-align:center;color:rgba(0,0,0,.25)}
+.memo-placeholder p{font-size:16px;margin-bottom:8px}
+.memo-placeholder span{font-size:13px}
 
-/* ===== FOOTER ===== */
-footer{text-align:center;padding:4rem 2rem;border-top:1px solid rgba(255,255,255,0.06)}
-footer p{color:rgba(255,255,255,0.3);font-size:0.85rem;margin-bottom:0.5rem}
-footer .cta{color:#00ff88;font-weight:600}
+/* FOOTER */
+footer{padding:80px 40px;text-align:center;border-top:1px solid rgba(255,255,255,.06)}
+footer p{font-size:13px;color:rgba(255,255,255,.3)}
+footer a{color:#6366f1;text-decoration:none}
 
-/* ===== SCROLL REVEAL ===== */
-.reveal{opacity:0;transform:translateY(20px);transition:all 0.6s ease}
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:12px 20px}
+  nav .nav-links{display:none}
+  .tool-section{padding:60px 20px}
+  .hero{padding:100px 20px 60px}
+  .tools-grid{padding:0 20px 60px;grid-template-columns:1fr}
+  .bloomberg{grid-template-columns:1fr}
+  .doc-demo{grid-template-columns:1fr}
+  .memo-container{grid-template-columns:1fr}
+  .bb-metrics{grid-template-columns:repeat(2,1fr)}
+  .memo-input-panel{position:static}
+}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(20px);transition:all .6s var(--ease)}
 .reveal.visible{opacity:1;transform:translateY(0)}
 </style>
 </head>
 <body>
 
-<!-- NAVIGATION -->
 <nav>
-  <div class="logo">LYNN INVESTMENTS × AI</div>
-  <ul>
-    <li><a href="#hero">Home</a></li>
-    <li><a href="#tool-portfolio">Portfolio</a></li>
-    <li><a href="#tool-deals">Deals</a></li>
-    <li><a href="#tool-tenants">Tenants</a></li>
-    <li><a href="#tool-market">Market</a></li>
-    <li><a href="#tool-matchmaker">Matchmaker</a></li>
-  </ul>
+  <div class="logo">Lynn Investments Intelligence</div>
+  <div class="nav-links">
+    <a href="#portfolio">Portfolio Query</a>
+    <a href="#market">Market Intel</a>
+    <a href="#documents">Documents</a>
+    <a href="#alerts">Alerts</a>
+    <a href="#memo">Deal Memo</a>
+  </div>
 </nav>
 
 <!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero-badge">Personalized AI Demo</div>
-  <h1>Built for <span>Evan Ekstein</span></h1>
-  <p>Five AI-powered tools designed for Lynn Investments and your real estate business. Each one built in minutes, not months — a preview of what's possible with an AI concierge working alongside you.</p>
+<section class="hero">
+  <div class="hero-label">Built for Evan Ekstein</div>
+  <h1>Your portfolio, understood by <span>intelligence</span></h1>
+  <p>Five tools that do what spreadsheets and dashboards cannot: think, synthesize, anticipate, and write. This is what an AI agent looks like when it knows your business.</p>
+  <div class="hero-cta">
+    <a href="#portfolio" class="primary">See the tools</a>
+    <a href="#memo" class="secondary">Jump to Deal Memo</a>
+  </div>
 </section>
 
 <!-- TOOL CARDS -->
-<section class="tools-grid" id="tools">
-  <h2>Your Tool Suite</h2>
-  <div class="cards">
-    <div class="card" onclick="scrollToTool('tool-portfolio')">
-      <div class="card-style">Bloomberg</div>
-      <div class="card-icon">📊</div>
-      <h3>Portfolio Analytics</h3>
-      <p>Real-time dashboard tracking NOI, cap rates, occupancy, and cash flow across your multi-family properties.</p>
+<div class="tools-grid">
+  <div class="tool-card" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">
+    <div class="tc-num">01</div>
+    <h3>Portfolio Query</h3>
+    <p>Ask questions in plain English. Get answers that cross reference every property, lease, and financial trend in your portfolio.</p>
+  </div>
+  <div class="tool-card" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">
+    <div class="tc-num">02</div>
+    <h3>Market Intelligence</h3>
+    <p>Live synthesis from MLS data, Reddit, news, city permits, and zoning changes. One narrative, not ten browser tabs.</p>
+  </div>
+  <div class="tool-card" onclick="document.getElementById('documents').scrollIntoView({behavior:'smooth'})">
+    <div class="tc-num">03</div>
+    <h3>Document Intelligence</h3>
+    <p>Drop a 40 page PDF. Get five bullet points with citations, risk flags, and a prioritized action list in seconds.</p>
+  </div>
+  <div class="tool-card" onclick="document.getElementById('alerts').scrollIntoView({behavior:'smooth'})">
+    <div class="tc-num">04</div>
+    <h3>Proactive Alerts</h3>
+    <p>The agent works while you sleep. New listings, expiring leases, market shifts. It acts before you have to ask.</p>
+  </div>
+  <div class="tool-card" onclick="document.getElementById('memo').scrollIntoView({behavior:'smooth'})">
+    <div class="tc-num">05</div>
+    <h3>Deal Memo Generator</h3>
+    <p>Enter an address and asking price. Receive a professional investment memo with market context, comps, and a recommendation.</p>
+  </div>
+</div>
+
+<!-- TOOL 1: PORTFOLIO QUERY -->
+<section id="portfolio" class="tool-section">
+  <div class="reveal">
+    <div class="section-label">01 / Portfolio Query</div>
+    <div class="section-title">Ask anything about your portfolio</div>
+    <div class="section-desc">No filters. No dropdowns. No pivot tables. Just type what you want to know and the agent finds the answer across every property, unit, lease, and financial record.</div>
+  </div>
+  <div class="terminal-container reveal">
+    <div class="terminal-header">
+      <div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div>
+      <span>lynn-investments-ai</span>
     </div>
-    <div class="card" onclick="scrollToTool('tool-deals')">
-      <div class="card-style">Minimal</div>
-      <div class="card-icon">🔍</div>
-      <h3>Deal Analyzer</h3>
-      <p>Evaluate acquisition opportunities instantly. Input property details, get IRR, cash-on-cash, and a go/no-go verdict.</p>
+    <div class="terminal-body" id="terminalBody">
+      <div class="t-line"><span class="t-dim">// Connected to Lynn Investments portfolio (6 properties, 47 units)</span></div>
+      <div class="t-line"><span class="t-dim">// Agent ready. Ask anything.</span></div>
     </div>
-    <div class="card" onclick="scrollToTool('tool-tenants')">
-      <div class="card-style">Glass</div>
-      <div class="card-icon">🏢</div>
-      <h3>Tenant & Lease Manager</h3>
-      <p>Track every unit, lease expiration, and rent roll across your portfolio. Never miss a renewal window.</p>
+    <div class="terminal-input-row">
+      <span class="t-prompt-static">evan@lynn ~$</span>
+      <input type="text" id="portfolioInput" placeholder="Which property has the worst expense ratio trend?" autofocus>
     </div>
-    <div class="card" onclick="scrollToTool('tool-market')">
-      <div class="card-style">Dashboard</div>
-      <div class="card-icon">🗺️</div>
-      <h3>Toronto Market Intel</h3>
-      <p>Neighborhood-level market data, price trends, and cap rate comparisons for Toronto's hottest corridors.</p>
+  </div>
+  <div class="suggested-queries reveal">
+    <div class="sq-chip" onclick="runQuery(this.textContent)">Which property has the worst expense ratio trend?</div>
+    <div class="sq-chip" onclick="runQuery(this.textContent)">Units with leases expiring in 90 days where rent is below market</div>
+    <div class="sq-chip" onclick="runQuery(this.textContent)">Total vacancy cost across the portfolio this quarter</div>
+    <div class="sq-chip" onclick="runQuery(this.textContent)">Compare NOI growth year over year for all properties</div>
+  </div>
+</section>
+
+<!-- TOOL 2: MARKET INTELLIGENCE -->
+<section id="market" class="tool-section">
+  <div class="reveal">
+    <div class="section-label">02 / Market Intelligence Synthesizer</div>
+    <div class="section-title">Every signal, one narrative</div>
+    <div class="section-desc">The agent continuously scans MLS listings, Reddit discussions, news outlets, city planning portals, and permit filings. It synthesizes what matters into a single briefing you can act on.</div>
+  </div>
+  <div class="reveal">
+    <div class="bb-neighborhood-select">
+      <div class="bb-nb-btn active" onclick="switchNeighborhood('leslieville',this)">Leslieville</div>
+      <div class="bb-nb-btn" onclick="switchNeighborhood('beaches',this)">The Beaches</div>
+      <div class="bb-nb-btn" onclick="switchNeighborhood('davisville',this)">Davisville</div>
+      <div class="bb-nb-btn" onclick="switchNeighborhood('liberty',this)">Liberty Village</div>
     </div>
-    <div class="card" onclick="scrollToTool('tool-matchmaker')">
-      <div class="card-style">Gradient</div>
-      <div class="card-icon">🤝</div>
-      <h3>Client Property Matchmaker</h3>
-      <p>For your Royal LePage clients — input buyer criteria, get AI-matched listings ranked by fit score.</p>
+  </div>
+  <div class="bloomberg reveal" id="bloombergGrid">
+    <div class="bb-panel" style="grid-column:1/-1">
+      <div class="bb-metrics" id="bbMetrics">
+        <div class="bb-metric"><div class="bb-metric-val">$847K</div><div class="bb-metric-label">Avg Ask Price</div><div class="bb-metric-delta delta-up">+4.2% QoQ</div></div>
+        <div class="bb-metric"><div class="bb-metric-val">18</div><div class="bb-metric-label">Days on Market</div><div class="bb-metric-delta delta-down">+6 days</div></div>
+        <div class="bb-metric"><div class="bb-metric-val">5.1%</div><div class="bb-metric-label">Avg Cap Rate</div><div class="bb-metric-delta delta-up">+0.3%</div></div>
+        <div class="bb-metric"><div class="bb-metric-val">97.2%</div><div class="bb-metric-label">Occupancy</div><div class="bb-metric-delta delta-down">-0.8%</div></div>
+      </div>
+    </div>
+    <div class="bb-panel" id="bbSourcesLeft">
+      <div class="bb-panel-title"><span class="bb-live"></span>Live Sources</div>
+      <div class="bb-source"><div class="bb-source-header"><span class="bb-source-tag tag-mls">MLS</span><span class="bb-source-time">2h ago</span></div><p>3 new multi-family listings this week in Leslieville. Average asking price up 4.2% from last quarter. 12 unit walkup at 1240 Queen St E listed at $3.8M.</p></div>
+      <div class="bb-source"><div class="bb-source-header"><span class="bb-source-tag tag-permits">Permits</span><span class="bb-source-time">1d ago</span></div><p>City of Toronto issued 3 new condo development permits along Eastern Ave corridor. Combined 847 units planned. Construction start estimated Q3 2026.</p></div>
+      <div class="bb-source"><div class="bb-source-header"><span class="bb-source-tag tag-reddit">Reddit</span><span class="bb-source-time">6h ago</span></div><p>r/toronto thread with 340 upvotes: "Leslieville parking is becoming impossible." Sentiment analysis: 78% negative on infrastructure, 65% positive on neighborhood quality.</p></div>
+    </div>
+    <div class="bb-panel" id="bbSourcesRight">
+      <div class="bb-panel-title"><span class="bb-live"></span>Analysis Feed</div>
+      <div class="bb-source"><div class="bb-source-header"><span class="bb-source-tag tag-news">News</span><span class="bb-source-time">4h ago</span></div><p>Toronto Star reports Metrolinx reviewing new streetcar stop proposal at Carlaw. If approved, transit access improves significantly for properties east of Broadview.</p></div>
+      <div class="bb-source"><div class="bb-source-header"><span class="bb-source-tag tag-zoning">Zoning</span><span class="bb-source-time">3d ago</span></div><p>OMB ruling allows mixed use rezoning on south side of Queen St E between Coxwell and Woodbine. Expected to increase land values 8 to 12% for adjacent parcels.</p></div>
+      <div class="bb-source"><div class="bb-source-header"><span class="bb-source-tag tag-mls">MLS</span><span class="bb-source-time">12h ago</span></div><p>Comparable sale: 8 unit building at 965 Queen St E closed at $2.6M ($325K/unit). Cap rate at close: 4.9%. Previous sale in 2021 was $2.1M.</p></div>
+    </div>
+    <div class="bb-synthesis">
+      <div class="bb-panel-title"><span class="bb-live"></span>AI Synthesis</div>
+      <div class="bb-synthesis-text" id="bbSynthesis">
+        <p><strong>Leslieville Market Summary</strong> &mdash; The neighborhood is showing classic <span class="highlight">late cycle softening signals</span>. Asking prices are still climbing at 4.2% quarter over quarter, but days on market have increased from 12 to 18, suggesting buyer hesitation. Three new condo developments (847 total units) will add <span class="highlight">significant rental supply pressure</span> starting 2028. However, the potential Carlaw streetcar stop and Queen St E rezoning create a <span class="highlight">medium term upside catalyst</span> for properties within 500m of the corridor. Reddit sentiment on livability remains positive despite infrastructure complaints. <strong>Net assessment:</strong> hold existing positions, selectively acquire walkups below $300K per unit where transit improvements will drive rent growth.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== TOOL 1: PORTFOLIO ANALYTICS (Bloomberg Terminal) ===== -->
-<section class="tool-section" id="tool-portfolio">
-  <div class="terminal-header">
-    <h2>Portfolio Analytics</h2>
-    <p>LYNN INVESTMENTS LTD. — REAL-TIME PORTFOLIO MONITOR</p>
+<!-- TOOL 3: DOCUMENT INTELLIGENCE -->
+<section id="documents" class="tool-section">
+  <div class="reveal">
+    <div class="section-label">03 / Document Intelligence</div>
+    <div class="section-title">40 pages in. 5 bullets out.</div>
+    <div class="section-desc">Drop any document and the agent reads it end to end, flags what matters, and tells you exactly what to do about it. Condo board packages, lease agreements, financial statements, appraisals.</div>
   </div>
-  <div class="bloomberg-grid">
-    <div class="bb-card">
-      <div class="bb-title">Portfolio Summary <span class="live">● LIVE</span></div>
-      <table class="bb-table">
-        <tr><td>Total Units</td><td style="color:#00ff88;text-align:right" id="bb-units">87</td></tr>
-        <tr><td>Portfolio Value</td><td style="color:#00ff88;text-align:right">$34.2M</td></tr>
-        <tr><td>Monthly Gross Revenue</td><td style="color:#00ff88;text-align:right" id="bb-revenue">$198,450</td></tr>
-        <tr><td>Avg. Occupancy</td><td style="color:#00ff88;text-align:right" id="bb-occ">96.5%</td></tr>
-        <tr><td>Weighted Avg. Cap Rate</td><td style="color:#00ff88;text-align:right">5.12%</td></tr>
-        <tr><td>Portfolio NOI (Annual)</td><td style="color:#00ff88;text-align:right" id="bb-noi">$1,752,600</td></tr>
-      </table>
+  <div class="doc-container reveal">
+    <div class="doc-tabs">
+      <div class="doc-tab active" onclick="switchDoc('condo',this)">Condo Board Package</div>
+      <div class="doc-tab" onclick="switchDoc('lease',this)">Lease Agreement</div>
+      <div class="doc-tab" onclick="switchDoc('financial',this)">Financial Statement</div>
     </div>
-    <div class="bb-card">
-      <div class="bb-title">Property Performance</div>
-      <table class="bb-table">
-        <thead><tr><th>Property</th><th>Units</th><th>Occ.</th><th>NOI/Unit</th><th>YoY</th></tr></thead>
-        <tbody>
-          <tr><td style="color:#fff">245 Davisville Ave</td><td>24</td><td>100%</td><td>$1,840</td><td class="positive">+4.2%</td></tr>
-          <tr><td style="color:#fff">88 Browning Ave</td><td>18</td><td>94.4%</td><td>$1,720</td><td class="positive">+2.8%</td></tr>
-          <tr><td style="color:#fff">1120 Queen St E</td><td>15</td><td>100%</td><td>$1,950</td><td class="positive">+5.1%</td></tr>
-          <tr><td style="color:#fff">340 Dupont St</td><td>20</td><td>95.0%</td><td>$1,680</td><td class="negative">-0.5%</td></tr>
-          <tr><td style="color:#fff">55 Wineva Ave</td><td>10</td><td>90.0%</td><td>$2,100</td><td class="positive">+6.3%</td></tr>
-        </tbody>
-      </table>
+    <div class="doc-demo">
+      <div class="doc-before" id="docBefore">
+        <div class="doc-before-header">
+          <div class="doc-pdf-icon">PDF</div>
+          <div class="doc-file-info">
+            <h4 id="docFileName">Q4 2025 Board Package — 180 Broadview Ave</h4>
+            <p id="docFileMeta">42 pages / 3.8 MB / Uploaded just now</p>
+          </div>
+        </div>
+        <div class="doc-page-preview" id="docPreview">
+          CONDOMINIUM CORPORATION NO. 1847<br>
+          QUARTERLY BOARD MEETING PACKAGE<br>
+          Q4 2025<br><br>
+          TABLE OF CONTENTS<br>
+          1. Financial Statements ...................... 3<br>
+          2. Reserve Fund Study Update ................ 8<br>
+          3. Maintenance Report ....................... 14<br>
+          4. Insurance Renewal ........................ 19<br>
+          5. Special Assessment Proposal .............. 23<br>
+          6. Property Management Report ............... 28<br>
+          7. Legal Matters ............................ 33<br>
+          8. Upcoming Capital Projects ................ 37<br><br>
+          FINANCIAL STATEMENTS<br>
+          Operating Budget vs Actual YTD...<br>
+          The corporation recorded total revenues of $847,320 against budgeted revenues of $862,000, representing a shortfall of $14,680 or 1.7%. Operating expenses totaled $891,450 against a budget of $834,000, resulting in an operating deficit of $44,130. The primary driver of the overage was emergency plumbing repairs ($38,200) in Q3 related to the main stack replacement that was not contemplated in the current year budget...<br><br>
+          RESERVE FUND STUDY<br>
+          Current reserve fund balance: $342,800<br>
+          Required balance per study: $580,000<br>
+          Funding gap: $237,200<br>
+          The reserve fund study conducted by Morrison Hershfield dated September 2025 indicates that the corporation is underfunded by approximately 41%. The study recommends an increase in monthly contributions from $12,400 to $18,600 effective Q1 2026...
+        </div>
+        <div class="doc-page-count" id="docPageCount">42 pages of dense financial and operational data</div>
+      </div>
+      <div class="doc-after" id="docAfter">
+        <div class="doc-analysis">
+          <div class="doc-analysis-header">
+            <h4>AI Analysis</h4>
+            <div class="doc-analysis-badge">5 findings / 12 sec</div>
+          </div>
+          <div id="docFindings">
+            <div class="doc-finding">
+              <span class="doc-finding-severity severity-high"></span>
+              <h5>Reserve Fund 41% Underfunded</h5>
+              <p>Current balance of $342,800 against a required $580,000. Morrison Hershfield recommends a 50% increase in monthly contributions starting Q1 2026. This creates immediate special assessment risk if any major capital expenditure arises before the gap is closed.</p>
+              <div class="citation">Pages 8 to 13, Reserve Fund Study section</div>
+            </div>
+            <div class="doc-finding">
+              <span class="doc-finding-severity severity-high"></span>
+              <h5>Operating Deficit of $44,130</h5>
+              <p>Expenses exceeded budget by 6.9%, driven primarily by $38,200 in unplanned plumbing repairs. The main stack issue may indicate broader infrastructure aging that could generate recurring unbudgeted costs.</p>
+              <div class="citation">Pages 3 to 7, Financial Statements</div>
+            </div>
+            <div class="doc-finding">
+              <span class="doc-finding-severity severity-medium"></span>
+              <h5>Special Assessment Under Discussion</h5>
+              <p>Board is considering a $1,200 per unit special assessment to address the reserve fund shortfall. This would directly impact your holding costs across all units in this building. No vote date set yet.</p>
+              <div class="citation">Pages 23 to 27, Special Assessment Proposal</div>
+            </div>
+            <div class="doc-finding">
+              <span class="doc-finding-severity severity-medium"></span>
+              <h5>Insurance Premium Increase of 23%</h5>
+              <p>Renewal quote from Aviva shows premiums rising from $67,400 to $82,900 annually. The board has not yet sourced alternative quotes. This increase will flow through to condo fees.</p>
+              <div class="citation">Pages 19 to 22, Insurance Renewal</div>
+            </div>
+            <div class="doc-finding">
+              <span class="doc-finding-severity severity-low"></span>
+              <h5>Elevator Modernization Scheduled for 2027</h5>
+              <p>Capital project estimated at $185,000. Currently in the reserve fund plan but given the funding gap, this may trigger an additional special assessment or be deferred, impacting building quality.</p>
+              <div class="citation">Pages 37 to 40, Upcoming Capital Projects</div>
+            </div>
+          </div>
+          <div class="doc-action-items">
+            <h5>Recommended Actions</h5>
+            <div class="doc-action-item"><div class="action-bullet"></div><span>Attend the next board meeting to vote against the special assessment until alternative cost reduction measures are explored</span></div>
+            <div class="doc-action-item"><div class="action-bullet"></div><span>Request that the board obtain at least two additional insurance quotes before the renewal deadline</span></div>
+            <div class="doc-action-item"><div class="action-bullet"></div><span>Factor the projected condo fee increase (estimated 12 to 15%) into your unit level pro formas for 2026</span></div>
+            <div class="doc-action-item"><div class="action-bullet"></div><span>Commission an independent plumbing assessment to determine if the main stack issue is systemic</span></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="bb-card" style="grid-column:span 1">
-      <div class="bb-title">NOI Trend (12 Months)</div>
-      <div class="bb-chart-container"><canvas id="noiChart"></canvas></div>
+  </div>
+</section>
+
+<!-- TOOL 4: PROACTIVE ALERTS -->
+<section id="alerts" class="tool-section">
+  <div class="reveal">
+    <div class="section-label">04 / Proactive Alert System</div>
+    <div class="section-title">It works while you sleep</div>
+    <div class="section-desc">The agent continuously monitors the market, your portfolio, and your criteria. When something needs attention, it tells you and suggests the next move. You never have to ask.</div>
+  </div>
+  <div class="alerts-container reveal">
+    <div class="alert-status-bar">
+      <div class="asb-left"><span class="asb-dot"></span>Agent monitoring 6 properties, 14 watchlist neighborhoods, 3 active searches</div>
+      <div class="asb-counts">
+        <div class="asb-count"><span>7</span> today</div>
+        <div class="asb-count"><span>23</span> this week</div>
+      </div>
     </div>
-    <div class="bb-card">
-      <div class="bb-title">Quick Valuation</div>
-      <div class="bb-input-row">
-        <select id="bb-prop-select">
-          <option value="245">245 Davisville</option>
-          <option value="88">88 Browning</option>
-          <option value="1120">1120 Queen E</option>
-          <option value="340">340 Dupont</option>
-          <option value="55">55 Wineva</option>
+    <div class="alert-feed" id="alertFeed"></div>
+  </div>
+</section>
+
+<!-- TOOL 5: DEAL MEMO -->
+<section id="memo" class="tool-section">
+  <div class="reveal">
+    <div class="section-label">05 / Deal Memo Generator</div>
+    <div class="section-title">From address to investment memo in seconds</div>
+    <div class="section-desc">Enter the basics. The agent pulls market data, finds comparables, models the financials, assesses risks, and writes a professional memo that would take an analyst a full day.</div>
+  </div>
+  <div class="memo-container reveal">
+    <div class="memo-input-panel">
+      <h4>Deal Parameters</h4>
+      <div class="memo-field">
+        <label>Property Description</label>
+        <input type="text" id="memoDesc" placeholder="12 unit walkup, Davisville" value="12 unit walkup, Davisville">
+      </div>
+      <div class="memo-field">
+        <label>Asking Price</label>
+        <input type="text" id="memoPrice" placeholder="$4,500,000" value="$4,500,000">
+      </div>
+      <div class="memo-field">
+        <label>Property Type</label>
+        <select id="memoType">
+          <option>Multi-Family Walkup</option>
+          <option>Mid-Rise Apartment</option>
+          <option>Mixed Use Retail/Residential</option>
+          <option>Townhouse Portfolio</option>
         </select>
-        <input type="number" id="bb-cap-input" placeholder="Cap Rate %" value="5.0" step="0.1">
-        <button onclick="bbValuate()">VALUE</button>
       </div>
-      <div id="bb-val-result" style="margin-top:1rem;font-size:1.5rem;color:#00ff88"></div>
-      <div id="bb-val-detail" style="font-size:0.7rem;color:#555;margin-top:0.25rem"></div>
+      <div class="memo-field">
+        <label>Investment Strategy</label>
+        <select id="memoStrategy">
+          <option>Value Add / Rent Optimization</option>
+          <option>Stabilized Cash Flow</option>
+          <option>Development / Conversion</option>
+        </select>
+      </div>
+      <button class="memo-generate-btn" onclick="generateMemo()">Generate Investment Memo</button>
     </div>
-  </div>
-</section>
-
-<!-- ===== TOOL 2: DEAL ANALYZER (Apple Minimal) ===== -->
-<section class="tool-section" id="tool-deals">
-  <button class="section-back" onclick="scrollToTool('tools')" style="color:#1d1d1f;border-color:#d2d2d7">↑ Back to Tools</button>
-  <div class="deal-container">
-    <h2>Deal Analyzer</h2>
-    <p class="deal-subtitle">Evaluate any multi-family acquisition in seconds.</p>
-    <div class="deal-form">
-      <div class="deal-row">
-        <div class="deal-field">
-          <label>Property Address</label>
-          <input type="text" id="deal-address" placeholder="e.g. 180 Broadview Ave, Toronto" value="180 Broadview Ave, Toronto">
-        </div>
-        <div class="deal-field">
-          <label>Number of Units</label>
-          <input type="number" id="deal-units" placeholder="12" value="12">
-        </div>
-      </div>
-      <div class="deal-row">
-        <div class="deal-field">
-          <label>Purchase Price ($)</label>
-          <input type="number" id="deal-price" placeholder="4500000" value="4500000">
-        </div>
-        <div class="deal-field">
-          <label>Down Payment (%)</label>
-          <input type="number" id="deal-down" placeholder="25" value="25">
-        </div>
-      </div>
-      <div class="deal-row">
-        <div class="deal-field">
-          <label>Avg. Monthly Rent / Unit ($)</label>
-          <input type="number" id="deal-rent" placeholder="2200" value="2200">
-        </div>
-        <div class="deal-field">
-          <label>Operating Expenses / Unit / Month ($)</label>
-          <input type="number" id="deal-opex" placeholder="650" value="650">
-        </div>
-      </div>
-      <div class="deal-row">
-        <div class="deal-field">
-          <label>Mortgage Rate (%)</label>
-          <input type="number" id="deal-rate" placeholder="5.5" value="5.5" step="0.1">
-        </div>
-        <div class="deal-field">
-          <label>Amortization (Years)</label>
-          <input type="number" id="deal-amort" placeholder="25" value="25">
-        </div>
-      </div>
-      <button class="deal-btn" onclick="analyzeDeal()">Analyze This Deal</button>
-    </div>
-    <div class="deal-results hidden" id="deal-results">
-      <h3>Analysis Results</h3>
-      <div class="result-grid" id="deal-result-grid"></div>
-      <div class="result-verdict" id="deal-verdict"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== TOOL 3: TENANT MANAGER (Glassmorphism) ===== -->
-<section class="tool-section" id="tool-tenants">
-  <button class="section-back" onclick="scrollToTool('tools')">↑ Back to Tools</button>
-  <div class="tenant-container">
-    <h2>Tenant & Lease Manager</h2>
-    <p class="tenant-subtitle">Your entire portfolio's rent roll at a glance</p>
-    <div class="tenant-stats">
-      <div class="stat-glass"><div class="stat-num">87</div><div class="stat-label">Total Units</div></div>
-      <div class="stat-glass"><div class="stat-num">84</div><div class="stat-label">Occupied</div></div>
-      <div class="stat-glass"><div class="stat-num">7</div><div class="stat-label">Leases Expiring (90d)</div></div>
-      <div class="stat-glass"><div class="stat-num">2</div><div class="stat-label">Rent Overdue</div></div>
-    </div>
-    <div class="glass-card">
-      <h3>🔔 Action Items</h3>
-      <div id="tenant-alerts"></div>
-    </div>
-    <div class="glass-card">
-      <h3>📋 Lease Overview</h3>
-      <div style="overflow-x:auto">
-        <table class="tenant-table">
-          <thead><tr><th>Unit</th><th>Property</th><th>Tenant</th><th>Rent</th><th>Lease End</th><th>Status</th></tr></thead>
-          <tbody id="tenant-tbody"></tbody>
-        </table>
-      </div>
-      <div class="tenant-actions">
-        <button class="primary" onclick="tenantExport()">Export Rent Roll</button>
-        <button onclick="tenantFilter('expiring')">Show Expiring</button>
-        <button onclick="tenantFilter('overdue')">Show Overdue</button>
-        <button onclick="tenantFilter('all')">Show All</button>
+    <div class="memo-output" id="memoOutput">
+      <div class="memo-placeholder">
+        <p>Enter deal parameters and click generate</p>
+        <span>The agent will write a full investment memo with market context, comps, financials, and a recommendation</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== TOOL 4: MARKET INTELLIGENCE (Dashboard Dark) ===== -->
-<section class="tool-section" id="tool-market">
-  <button class="section-back" onclick="scrollToTool('tools')">↑ Back to Tools</button>
-  <div class="market-container">
-    <h2>Toronto Market Intelligence</h2>
-    <p class="market-subtitle">Multi-family investment data across Toronto's top corridors</p>
-    <div class="market-controls">
-      <button class="active" onclick="setMarketView(this,'all')">All Toronto</button>
-      <button onclick="setMarketView(this,'east')">East End</button>
-      <button onclick="setMarketView(this,'midtown')">Midtown</button>
-      <button onclick="setMarketView(this,'west')">West End</button>
-      <button onclick="setMarketView(this,'dt')">Downtown Core</button>
-    </div>
-    <div class="market-kpi" id="market-kpis"></div>
-    <div class="market-grid">
-      <div class="market-card">
-        <h3>Price Per Unit Trend <span>12-Month Rolling</span></h3>
-        <div class="market-chart-wrap"><canvas id="marketChart"></canvas></div>
-      </div>
-      <div class="market-card">
-        <h3>Top Neighbourhoods <span>By Cap Rate</span></h3>
-        <ul class="hood-list" id="hood-list"></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== TOOL 5: CLIENT MATCHMAKER (Gradient Mesh) ===== -->
-<section class="tool-section" id="tool-matchmaker">
-  <button class="section-back" onclick="scrollToTool('tools')">↑ Back to Tools</button>
-  <div class="match-container">
-    <h2>Client Property Matchmaker</h2>
-    <p class="match-subtitle">AI-powered listing recommendations for your Royal LePage clients</p>
-    <div class="match-form">
-      <h3>Client Criteria</h3>
-      <div class="match-row">
-        <div class="match-field">
-          <label>Client Name</label>
-          <input type="text" id="match-name" placeholder="e.g. Sarah Chen" value="Sarah Chen">
-        </div>
-        <div class="match-field">
-          <label>Property Type</label>
-          <select id="match-type">
-            <option value="multi">Multi-Family (2-6 units)</option>
-            <option value="condo">Condo</option>
-            <option value="detached">Detached</option>
-            <option value="semi">Semi-Detached</option>
-            <option value="town">Townhouse</option>
-          </select>
-        </div>
-      </div>
-      <div class="match-row">
-        <div class="match-field">
-          <label>Budget ($)</label>
-          <input type="number" id="match-budget" placeholder="1500000" value="1500000">
-        </div>
-        <div class="match-field">
-          <label>Preferred Area</label>
-          <select id="match-area">
-            <option value="beaches">The Beaches</option>
-            <option value="leslieville">Leslieville</option>
-            <option value="riverdale">Riverdale</option>
-            <option value="davisville">Davisville Village</option>
-            <option value="annex">The Annex</option>
-            <option value="junction">The Junction</option>
-            <option value="anywhere">Flexible / Anywhere</option>
-          </select>
-        </div>
-      </div>
-      <div class="match-row">
-        <div class="match-field">
-          <label>Min. Bedrooms</label>
-          <select id="match-beds">
-            <option value="2">2+</option>
-            <option value="3" selected>3+</option>
-            <option value="4">4+</option>
-          </select>
-        </div>
-        <div class="match-field">
-          <label>Must-Haves</label>
-          <select id="match-features">
-            <option value="parking">Parking</option>
-            <option value="renovated">Recently Renovated</option>
-            <option value="garden">Backyard / Garden</option>
-            <option value="income">Income Potential</option>
-            <option value="none">No Preference</option>
-          </select>
-        </div>
-      </div>
-      <button class="match-btn" onclick="findMatches()">Find Matches ✨</button>
-    </div>
-    <div class="match-results" id="match-results"></div>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
-  <p>Powered by AI. Built in minutes, not months.</p>
-  <p class="cta">Want tools like these for your business? Let's talk.</p>
-  <p style="margin-top:1rem;font-size:0.75rem;color:rgba(255,255,255,0.15)">A demo by Aaron's AI Concierge Service</p>
+  <p>Built by <a href="#">Aaron</a> using an AI agent. Every interaction on this page is a preview of what your own agent could do.</p>
 </footer>
 
 <script>
-// ===== UTILITY =====
-function scrollToTool(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
-function fmt(n){return new Intl.NumberFormat('en-US').format(Math.round(n))}
-function fmtCur(n){return '$'+fmt(n)}
-
 // ===== SCROLL REVEAL =====
-const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})},{threshold:0.1});
-document.querySelectorAll('.tool-section, .reveal').forEach(el=>observer.observe(el));
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+}, {threshold:0.1});
+revealEls.forEach(el => observer.observe(el));
 
-// ===== TOOL 1: PORTFOLIO — Bloomberg Terminal =====
-// NOI Chart
-const noiCtx=document.getElementById('noiChart');
-if(noiCtx){
-  const noiData=[138500,141200,142800,145100,143900,146200,148500,147200,149800,151300,152600,146050];
-  new Chart(noiCtx,{type:'line',data:{labels:['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb'],datasets:[{data:noiData,borderColor:'#00ff88',backgroundColor:'rgba(0,255,136,0.05)',fill:true,tension:0.4,pointRadius:2,pointBackgroundColor:'#00ff88',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#555',font:{size:10,family:'Space Mono'}},grid:{color:'#1a1a1a'}},y:{ticks:{color:'#555',font:{size:10,family:'Space Mono'},callback:v=>'$'+Math.round(v/1000)+'K'},grid:{color:'#1a1a1a'}}}}});
-}
+// ===== TOOL 1: PORTFOLIO QUERY =====
+const portfolioResponses = {
+  "which property has the worst expense ratio trend?": {
+    thinking: "Analyzing expense ratios across 6 properties over the last 8 quarters...",
+    response: `<strong>180 Broadview Ave</strong> has the worst expense ratio trajectory in the portfolio.
 
-// Live data flicker
-setInterval(()=>{
-  const occ=(95+Math.random()*4).toFixed(1);
-  document.getElementById('bb-occ').textContent=occ+'%';
-  const rev=195000+Math.floor(Math.random()*8000);
-  document.getElementById('bb-revenue').textContent='$'+fmt(rev);
-},3000);
+<span class="t-dim">Expense Ratio Trend (operating expenses / gross revenue):</span>
 
-// Quick valuation
-const propNOI={245:24*1840*12,88:18*1720*12*0.944,1120:15*1950*12,340:20*1680*12*0.95,55:10*2100*12*0.9};
-function bbValuate(){
-  const prop=document.getElementById('bb-prop-select').value;
-  const cap=parseFloat(document.getElementById('bb-cap-input').value)/100;
-  if(!cap||cap<=0)return;
-  const noi=propNOI[prop];
-  const val=noi/cap;
-  document.getElementById('bb-val-result').textContent=fmtCur(val);
-  document.getElementById('bb-val-detail').textContent='NOI: '+fmtCur(noi)+' / Cap: '+(cap*100).toFixed(1)+'%';
-}
+  180 Broadview Ave    <span class="t-bar" style="width:180px;background:#f85149"></span> 68.4% <span style="color:#f85149">(+12.3% YoY)</span>
+  42 Carlaw Ave        <span class="t-bar" style="width:130px;background:#d29922"></span> 52.1% <span style="color:#d29922">(+3.8% YoY)</span>
+  88 Pape Ave          <span class="t-bar" style="width:115px;background:#4ade80"></span> 46.2% <span style="color:#4ade80">(-1.1% YoY)</span>
+  315 Danforth Ave     <span class="t-bar" style="width:110px;background:#4ade80"></span> 44.8% <span style="color:#4ade80">(+0.5% YoY)</span>
+  127 Coxwell Ave      <span class="t-bar" style="width:105px;background:#4ade80"></span> 41.3% <span style="color:#4ade80">(-2.4% YoY)</span>
+  560 Kingston Rd      <span class="t-bar" style="width:95px;background:#4ade80"></span> 38.7% <span style="color:#4ade80">(-0.9% YoY)</span>
 
-// ===== TOOL 2: DEAL ANALYZER — Apple Minimal =====
-function analyzeDeal(){
-  const units=+document.getElementById('deal-units').value;
-  const price=+document.getElementById('deal-price').value;
-  const down=+document.getElementById('deal-down').value/100;
-  const rent=+document.getElementById('deal-rent').value;
-  const opex=+document.getElementById('deal-opex').value;
-  const rate=+document.getElementById('deal-rate').value/100/12;
-  const amort=+document.getElementById('deal-amort').value*12;
-  
-  const grossIncome=units*rent*12;
-  const vacancy=grossIncome*0.03;
-  const egi=grossIncome-vacancy;
-  const totalOpex=units*opex*12;
-  const noi=egi-totalOpex;
-  const capRate=(noi/price)*100;
-  
-  const loan=price*(1-down);
-  const equity=price*down;
-  const monthlyMtg=loan*(rate*Math.pow(1+rate,amort))/(Math.pow(1+rate,amort)-1);
-  const annualDebt=monthlyMtg*12;
-  const cashFlow=noi-annualDebt;
-  const coc=(cashFlow/equity)*100;
-  const dscr=noi/annualDebt;
-  const pricePerUnit=price/units;
-  const grm=price/grossIncome;
+<span class="t-dim">Root cause:</span> The 12.3% increase at 180 Broadview is driven by <strong>$38,200 in emergency plumbing repairs</strong> (main stack) and a <strong>23% insurance premium increase</strong>. Both are likely to recur. The building's reserve fund is also 41% underfunded, which signals deferred maintenance catching up.
 
-  const items=[
-    {label:'Net Operating Income',value:fmtCur(noi),cls:noi>0?'good':'bad'},
-    {label:'Cap Rate',value:capRate.toFixed(2)+'%',cls:capRate>=5?'good':capRate>=4?'warn':'bad'},
-    {label:'Cash-on-Cash Return',value:coc.toFixed(2)+'%',cls:coc>=8?'good':coc>=4?'warn':'bad'},
-    {label:'DSCR',value:dscr.toFixed(2)+'x',cls:dscr>=1.25?'good':dscr>=1?'warn':'bad'},
-    {label:'Price Per Unit',value:fmtCur(pricePerUnit),cls:''},
-    {label:'GRM',value:grm.toFixed(1)+'x',cls:grm<=15?'good':grm<=20?'warn':'bad'},
-    {label:'Annual Cash Flow',value:fmtCur(cashFlow),cls:cashFlow>0?'good':'bad'},
-    {label:'Monthly Mortgage',value:fmtCur(monthlyMtg),cls:''}
-  ];
+<span class="t-accent">Recommendation:</span> Commission a building condition assessment at 180 Broadview. If structural systems are aging systemically, consider repositioning this asset within the next 18 to 24 months before capital requirements escalate further.`
+  },
+  "units with leases expiring in 90 days where rent is below market": {
+    thinking: "Cross referencing 47 unit leases against current market rent data for each neighborhood...",
+    response: `Found <strong>6 units</strong> with leases expiring in the next 90 days where current rent is below market:
 
-  const grid=document.getElementById('deal-result-grid');
-  grid.innerHTML=items.map(i=>`<div class="result-item"><div class="result-value ${i.cls}">${i.value}</div><div class="result-label">${i.label}</div></div>`).join('');
+  <span class="t-accent">Unit</span>              <span class="t-accent">Current</span>    <span class="t-accent">Market</span>     <span class="t-accent">Gap</span>        <span class="t-accent">Expires</span>
+  42 Carlaw 3A       $1,850     $2,175     <span style="color:#f85149">-$325</span>      Mar 15
+  42 Carlaw 4B       $1,775     $2,175     <span style="color:#f85149">-$400</span>      Apr 01
+  180 Broadview 2C   $1,620     $1,950     <span style="color:#f85149">-$330</span>      Mar 28
+  88 Pape 1A         $1,900     $2,100     <span style="color:#d29922">-$200</span>      Apr 12
+  315 Danforth 5B    $2,050     $2,350     <span style="color:#f85149">-$300</span>      Mar 31
+  560 Kingston 2D    $1,680     $1,850     <span style="color:#d29922">-$170</span>      Apr 18
 
-  const verdict=document.getElementById('deal-verdict');
-  if(capRate>=5&&coc>=6&&dscr>=1.25){
-    verdict.className='result-verdict pass';
-    verdict.textContent='✅ Strong Deal — Numbers look solid for Class A Toronto multi-family.';
-  }else if(capRate>=4&&coc>=3&&dscr>=1.0){
-    verdict.className='result-verdict caution';
-    verdict.textContent='⚠️ Proceed with Caution — Tight margins. Look for rent upside or expense reduction.';
-  }else{
-    verdict.className='result-verdict fail';
-    verdict.textContent='❌ Pass — The numbers don\'t work at this price point.';
+<span class="t-dim">Total portfolio rent gap on these 6 units:</span> <strong>$1,725/month ($20,700/year)</strong>
+
+The two units at 42 Carlaw have the largest gaps. Both tenants have been in place since 2021, which explains the below market rates. Ontario's rent increase guideline for 2026 is 2.5% on occupied units, but on turnover you can reset to market.
+
+<span class="t-accent">Suggested actions:</span>
+  1. Send renewal offers at market rate for units expiring within 30 days
+  2. For 42 Carlaw 4B ($400 gap), consider offering a modest renovation (new appliances) to justify the increase and retain the tenant
+  3. Flag 180 Broadview 2C: given the building's expense issues, a vacancy here would compound cash flow pressure. Offer a 12 month term at $1,900 to minimize turnover risk.`
+  },
+  "total vacancy cost across the portfolio this quarter": {
+    thinking: "Calculating vacancy losses across 47 units for Q4 2025...",
+    response: `<strong>Total vacancy cost this quarter: $34,680</strong>
+
+  <span class="t-accent">Property</span>              <span class="t-accent">Vacant Units</span>   <span class="t-accent">Days Vacant</span>   <span class="t-accent">Lost Revenue</span>
+  180 Broadview Ave     2 of 8         avg 41 days    $12,480
+  42 Carlaw Ave         1 of 12        67 days        $9,200
+  315 Danforth Ave      1 of 10        38 days        $5,800
+  88 Pape Ave           1 of 8         27 days        $4,200
+  560 Kingston Rd       0 of 6         n/a            $0
+  127 Coxwell Ave       0 of 3         n/a            $0
+
+  <span class="t-dim">Portfolio vacancy rate:</span> 4.8% (5 of 47 units, weighted by revenue)
+  <span class="t-dim">Market average:</span> 2.1% for East Toronto multi-family
+
+The 42 Carlaw unit (67 days) is an outlier. It was vacated after a tenant dispute and required $4,800 in turnover repairs. If turnover time had been kept to the portfolio average (32 days), you would have saved <strong>$4,600</strong> on that unit alone.
+
+<span class="t-accent">Insight:</span> Your vacancy rate is 2.3x the market average. The primary driver is turnover speed, not demand. Implementing a standard 14 day turnover protocol (pre-schedule cleaning and minor repairs before move out) could cut vacancy cost by an estimated 35% to 40%.`
+  },
+  "compare noi growth year over year for all properties": {
+    thinking: "Pulling NOI data for 2024 and 2025 across all 6 properties...",
+    response: `<strong>Net Operating Income Growth: 2024 vs 2025</strong>
+
+  <span class="t-accent">Property</span>              <span class="t-accent">2024 NOI</span>     <span class="t-accent">2025 NOI</span>     <span class="t-accent">Growth</span>
+  127 Coxwell Ave       $62,400      $71,800      <span style="color:#4ade80">+15.1%</span>
+  560 Kingston Rd       $84,200      $93,100      <span style="color:#4ade80">+10.6%</span>
+  88 Pape Ave           $118,600     $126,900     <span style="color:#4ade80">+7.0%</span>
+  315 Danforth Ave      $142,300     $148,700     <span style="color:#4ade80">+4.5%</span>
+  42 Carlaw Ave         $168,400     $162,100     <span style="color:#f85149">-3.7%</span>
+  180 Broadview Ave     $97,800      $78,200      <span style="color:#f85149">-20.0%</span>
+
+  <span class="t-dim">Portfolio Total:</span>       $673,700     $680,800     <span style="color:#4ade80">+1.1%</span>
+
+The portfolio NOI grew by only 1.1%, which lags the Toronto multi-family average of 5.8%. The drag is entirely attributable to two properties:
+
+<strong>180 Broadview</strong> dropped 20% due to the plumbing emergency, insurance increase, and two prolonged vacancies. Without this property, portfolio NOI growth would be <strong>+8.2%</strong>.
+
+<strong>42 Carlaw</strong> declined 3.7% from the extended vacancy and turnover costs, despite solid rent growth on occupied units.
+
+<span class="t-accent">Key takeaway:</span> 4 of 6 properties are performing at or above market. The portfolio story is really a tale of two problem properties. Addressing 180 Broadview alone (through either operational improvements or disposition) would bring portfolio performance back in line with market benchmarks.`
   }
-  document.getElementById('deal-results').classList.remove('hidden');
-  document.getElementById('deal-results').scrollIntoView({behavior:'smooth',block:'center'});
-}
-
-// ===== TOOL 3: TENANT MANAGER — Glassmorphism =====
-const tenants=[
-  {unit:'101',prop:'245 Davisville',name:'M. Thompson',rent:2200,end:'2025-04-30',status:'expiring'},
-  {unit:'102',prop:'245 Davisville',name:'J. Patel',rent:2150,end:'2025-11-30',status:'active'},
-  {unit:'103',prop:'245 Davisville',name:'S. Kim',rent:2250,end:'2025-08-31',status:'active'},
-  {unit:'201',prop:'88 Browning',name:'R. Okafor',rent:1950,end:'2025-03-15',status:'expiring'},
-  {unit:'202',prop:'88 Browning',name:'L. Santos',rent:1900,end:'2026-01-31',status:'active'},
-  {unit:'203',prop:'88 Browning',name:'—',rent:0,end:'—',status:'overdue'},
-  {unit:'101',prop:'1120 Queen E',name:'A. Novak',rent:2400,end:'2025-12-31',status:'active'},
-  {unit:'102',prop:'1120 Queen E',name:'D. Chen',rent:2350,end:'2025-06-30',status:'expiring'},
-  {unit:'301',prop:'340 Dupont',name:'K. Williams',rent:1800,end:'2025-09-30',status:'active'},
-  {unit:'302',prop:'340 Dupont',name:'F. Ahmadi',rent:1850,end:'2025-02-28',status:'overdue'},
-  {unit:'101',prop:'55 Wineva',name:'B. Taylor',rent:2500,end:'2025-05-15',status:'expiring'},
-  {unit:'102',prop:'55 Wineva',name:'N. Gupta',rent:2450,end:'2026-03-31',status:'active'},
-];
-
-function renderTenants(filter='all'){
-  const tbody=document.getElementById('tenant-tbody');
-  const filtered=filter==='all'?tenants:tenants.filter(t=>t.status===filter);
-  tbody.innerHTML=filtered.map(t=>`<tr>
-    <td>${t.unit}</td><td>${t.prop}</td><td>${t.name}</td>
-    <td>${t.rent?fmtCur(t.rent):'—'}</td><td>${t.end}</td>
-    <td><span class="status-badge ${t.status}">${t.status}</span></td>
-  </tr>`).join('');
-}
-function tenantFilter(f){renderTenants(f)}
-function tenantExport(){
-  const csv='Unit,Property,Tenant,Rent,Lease End,Status\n'+tenants.map(t=>`${t.unit},${t.prop},${t.name},${t.rent},${t.end},${t.status}`).join('\n');
-  const blob=new Blob([csv],{type:'text/csv'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rent_roll_lynn_investments.csv';a.click();
-}
-
-// Alerts
-document.getElementById('tenant-alerts').innerHTML=`
-  <div style="padding:0.75rem;background:rgba(255,159,10,0.1);border-radius:10px;margin-bottom:0.5rem;font-size:0.85rem;color:#ff9f0a">
-    ⚠️ <strong>4 leases expiring within 90 days</strong> — Units 101 (Davisville), 201 (Browning), 102 (Queen E), 101 (Wineva). Initiate renewal conversations.
-  </div>
-  <div style="padding:0.75rem;background:rgba(255,69,58,0.1);border-radius:10px;margin-bottom:0.5rem;font-size:0.85rem;color:#ff453a">
-    🚨 <strong>2 units with outstanding rent</strong> — Unit 203 (Browning) vacant, Unit 302 (Dupont) 14 days overdue. Follow up immediately.
-  </div>
-  <div style="padding:0.75rem;background:rgba(0,255,136,0.1);border-radius:10px;font-size:0.85rem;color:#00ff88">
-    ✅ <strong>Portfolio 96.5% occupied</strong> — Above market average (94.2%) for Toronto multi-family.
-  </div>
-`;
-renderTenants();
-
-// ===== TOOL 4: MARKET INTELLIGENCE — Dashboard Dark =====
-const marketData={
-  all:{kpis:[{v:'$412K',c:'+8.2%',d:'up',l:'Avg Price/Unit'},{v:'4.87%',c:'-0.15%',d:'down',l:'Avg Cap Rate'},{v:'94.2%',c:'+0.8%',d:'up',l:'Occupancy'},{v:'14.3x',c:'+0.6x',d:'down',l:'Avg GRM'}],
-    chart:[365,372,380,385,390,395,398,402,405,408,410,412],
-    hoods:[{n:'Leslieville',v:'5.42%'},{n:'The Junction',v:'5.28%'},{n:'Weston',v:'5.15%'},{n:'Davisville Village',v:'4.95%'},{n:'The Beaches',v:'4.82%'},{n:'Riverdale',v:'4.71%'},{n:'The Annex',v:'4.45%'},{n:'Yorkville',v:'3.89%'}]},
-  east:{kpis:[{v:'$385K',c:'+9.1%',d:'up',l:'Avg Price/Unit'},{v:'5.12%',c:'+0.05%',d:'up',l:'Avg Cap Rate'},{v:'95.1%',c:'+1.2%',d:'up',l:'Occupancy'},{v:'13.1x',c:'+0.3x',d:'down',l:'Avg GRM'}],
-    chart:[340,348,352,358,362,368,370,375,378,380,383,385],
-    hoods:[{n:'Leslieville',v:'5.42%'},{n:'The Beaches',v:'4.82%'},{n:'Riverdale',v:'4.71%'},{n:'East York',v:'5.05%'},{n:'Danforth Village',v:'4.98%'}]},
-  midtown:{kpis:[{v:'$445K',c:'+6.8%',d:'up',l:'Avg Price/Unit'},{v:'4.55%',c:'-0.22%',d:'down',l:'Avg Cap Rate'},{v:'96.3%',c:'+0.5%',d:'up',l:'Occupancy'},{v:'15.8x',c:'+0.8x',d:'down',l:'Avg GRM'}],
-    chart:[395,400,408,412,418,422,428,432,435,438,442,445],
-    hoods:[{n:'Davisville Village',v:'4.95%'},{n:'Yonge & Eglinton',v:'4.62%'},{n:'Leaside',v:'4.38%'},{n:'Forest Hill',v:'3.95%'}]},
-  west:{kpis:[{v:'$378K',c:'+10.3%',d:'up',l:'Avg Price/Unit'},{v:'5.28%',c:'+0.18%',d:'up',l:'Avg Cap Rate'},{v:'93.8%',c:'+0.4%',d:'up',l:'Occupancy'},{v:'12.9x',c:'+0.2x',d:'down',l:'Avg GRM'}],
-    chart:[310,318,325,332,340,345,350,358,362,368,372,378],
-    hoods:[{n:'The Junction',v:'5.28%'},{n:'Weston',v:'5.15%'},{n:'Bloor West',v:'4.88%'},{n:'High Park',v:'4.52%'},{n:'Parkdale',v:'5.35%'}]},
-  dt:{kpis:[{v:'$520K',c:'+5.2%',d:'up',l:'Avg Price/Unit'},{v:'4.15%',c:'-0.30%',d:'down',l:'Avg Cap Rate'},{v:'93.1%',c:'-0.5%',d:'down',l:'Occupancy'},{v:'17.2x',c:'+1.1x',d:'down',l:'Avg GRM'}],
-    chart:[470,478,485,490,492,498,500,505,508,512,516,520],
-    hoods:[{n:'Corktown',v:'4.55%'},{n:'St. Lawrence',v:'4.28%'},{n:'Kensington',v:'4.65%'},{n:'King West',v:'3.95%'},{n:'Yorkville',v:'3.89%'}]}
 };
-let marketChart=null;
-function setMarketView(btn,area){
-  document.querySelectorAll('.market-controls button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  const d=marketData[area];
-  document.getElementById('market-kpis').innerHTML=d.kpis.map(k=>`<div class="kpi-item"><div class="kpi-val">${k.v}</div><div class="kpi-change ${k.d}">${k.d==='up'?'↑':'↓'} ${k.c} YoY</div><div class="kpi-label">${k.l}</div></div>`).join('');
-  document.getElementById('hood-list').innerHTML=d.hoods.map((h,i)=>`<li><span class="hood-rank">${i+1}</span><span class="hood-name">${h.n}</span><span class="hood-val">${h.v}</span></li>`).join('');
-  if(marketChart)marketChart.destroy();
-  marketChart=new Chart(document.getElementById('marketChart'),{type:'line',data:{labels:['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb'],datasets:[{data:d.chart,borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,0.1)',fill:true,tension:0.4,pointRadius:3,pointBackgroundColor:'#3b82f6',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#6b7280',font:{size:10}},grid:{color:'#1f2937'}},y:{ticks:{color:'#6b7280',font:{size:10},callback:v=>'$'+v+'K'},grid:{color:'#1f2937'}}}}});
-}
-// Init market
-setMarketView(document.querySelector('.market-controls button.active'),'all');
 
-// ===== TOOL 5: CLIENT MATCHMAKER — Gradient Mesh =====
-const listings=[
-  {addr:'49 Wineva Ave, The Beaches',price:1450000,beds:4,baths:2,sqft:2100,type:'semi',area:'beaches',features:['parking','garden','income'],desc:'Charming semi with legal basement apartment. Steps to the boardwalk.',score:0},
-  {addr:'182 Carlaw Ave, Leslieville',price:1380000,beds:3,baths:2,sqft:1850,type:'semi',area:'leslieville',features:['renovated','parking'],desc:'Fully renovated semi in the heart of Leslieville. Modern finishes throughout.',score:0},
-  {addr:'88 Langley Ave, Riverdale',price:1590000,beds:4,baths:3,sqft:2400,type:'detached',area:'riverdale',features:['garden','renovated'],desc:'Stunning detached on tree-lined street. Chef\'s kitchen, private garden.',score:0},
-  {addr:'340 Balliol St, Davisville',price:1250000,beds:3,baths:2,sqft:1600,type:'semi',area:'davisville',features:['parking','income'],desc:'Well-maintained semi near Davisville subway. Basement income potential.',score:0},
-  {addr:'15 Edna Ave, The Junction',price:1150000,beds:3,baths:2,sqft:1500,type:'town',area:'junction',features:['renovated','parking'],desc:'Stylish townhome in booming Junction neighbourhood. Walk score 95.',score:0},
-  {addr:'221 Logan Ave, Leslieville',price:1680000,beds:5,baths:3,sqft:2800,type:'multi',area:'leslieville',features:['income','parking','garden'],desc:'Legal triplex. Two 1-bed units plus owner\'s 3-bed. Strong cash flow.',score:0},
-  {addr:'412 Broadview Ave, Riverdale',price:1420000,beds:3,baths:2,sqft:1900,type:'semi',area:'riverdale',features:['garden','parking'],desc:'Sun-filled semi overlooking Riverdale Park. Walk to Danforth.',score:0},
-  {addr:'55 Hambly Ave, The Beaches',price:1750000,beds:4,baths:3,sqft:2200,type:'detached',area:'beaches',features:['renovated','garden','parking'],desc:'Beach living at its finest. Full reno 2023, steps to Queen St E.',score:0},
-  {addr:'199 Dupont St, The Annex',price:1320000,beds:3,baths:2,sqft:1700,type:'semi',area:'annex',features:['income','renovated'],desc:'Classic Annex semi with legal suite. Near UofT and subway.',score:0},
+const terminalBody = document.getElementById('terminalBody');
+const portfolioInput = document.getElementById('portfolioInput');
+
+function runQuery(query) {
+  portfolioInput.value = '';
+  const key = query.toLowerCase().trim();
+  addTerminalLine(`<span class="t-prompt">evan@lynn ~$</span> <span class="t-user">${query}</span>`);
+  
+  const match = portfolioResponses[key];
+  if (match) {
+    setTimeout(() => {
+      addTerminalLine(`<span class="t-dim">// ${match.thinking}</span>`);
+      setTimeout(() => {
+        typeResponse(match.response);
+      }, 1200);
+    }, 300);
+  } else {
+    setTimeout(() => {
+      addTerminalLine(`<span class="t-dim">// Processing query against portfolio data...</span>`);
+      setTimeout(() => {
+        typeResponse(`I found relevant data across your portfolio but need to clarify: are you asking about <span class="t-accent">financial performance</span>, <span class="t-accent">tenant/lease status</span>, or <span class="t-accent">market positioning</span>? Each would give you a different lens on this question.
+
+<span class="t-dim">Try one of the suggested queries below to see the full capability.</span>`);
+      }, 1000);
+    }, 300);
+  }
+}
+
+function addTerminalLine(html) {
+  const div = document.createElement('div');
+  div.className = 't-line';
+  div.innerHTML = html;
+  terminalBody.appendChild(div);
+  terminalBody.scrollTop = terminalBody.scrollHeight;
+}
+
+function typeResponse(text) {
+  const div = document.createElement('div');
+  div.className = 't-line t-response';
+  terminalBody.appendChild(div);
+  
+  let i = 0;
+  const chars = text.split('');
+  let buffer = '';
+  const speed = 8;
+  
+  function type() {
+    if (i < chars.length) {
+      // Handle HTML tags - add them all at once
+      if (chars[i] === '<') {
+        let tag = '';
+        while (i < chars.length && chars[i - 1] !== '>') {
+          tag += chars[i]; i++;
+        }
+        buffer += tag;
+      } else {
+        buffer += chars[i]; i++;
+      }
+      div.innerHTML = buffer + '<span class="typing-cursor"></span>';
+      terminalBody.scrollTop = terminalBody.scrollHeight;
+      
+      // Variable speed - faster for spaces, slower for newlines
+      let delay = speed;
+      if (chars[i] === '\n') delay = speed * 4;
+      else if (chars[i] === ' ') delay = speed * 0.5;
+      
+      requestAnimationFrame(() => setTimeout(type, delay));
+    } else {
+      div.innerHTML = buffer;
+      terminalBody.scrollTop = terminalBody.scrollHeight;
+    }
+  }
+  type();
+}
+
+portfolioInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && portfolioInput.value.trim()) {
+    runQuery(portfolioInput.value.trim());
+  }
+});
+
+// ===== TOOL 2: MARKET INTELLIGENCE =====
+const neighborhoodData = {
+  leslieville: {
+    metrics: [{v:'$847K',l:'Avg Ask Price',d:'+4.2% QoQ',c:'up'},{v:'18',l:'Days on Market',d:'+6 days',c:'down'},{v:'5.1%',l:'Avg Cap Rate',d:'+0.3%',c:'up'},{v:'97.2%',l:'Occupancy',d:'-0.8%',c:'down'}],
+    sourcesLeft: [
+      {tag:'MLS',tagClass:'tag-mls',time:'2h ago',text:'3 new multi-family listings this week in Leslieville. Average asking price up 4.2% from last quarter. 12 unit walkup at 1240 Queen St E listed at $3.8M.'},
+      {tag:'Permits',tagClass:'tag-permits',time:'1d ago',text:'City of Toronto issued 3 new condo development permits along Eastern Ave corridor. Combined 847 units planned. Construction start estimated Q3 2026.'},
+      {tag:'Reddit',tagClass:'tag-reddit',time:'6h ago',text:'r/toronto thread with 340 upvotes: "Leslieville parking is becoming impossible." Sentiment analysis: 78% negative on infrastructure, 65% positive on neighborhood quality.'}
+    ],
+    sourcesRight: [
+      {tag:'News',tagClass:'tag-news',time:'4h ago',text:'Toronto Star reports Metrolinx reviewing new streetcar stop proposal at Carlaw. If approved, transit access improves significantly for properties east of Broadview.'},
+      {tag:'Zoning',tagClass:'tag-zoning',time:'3d ago',text:'OMB ruling allows mixed use rezoning on south side of Queen St E between Coxwell and Woodbine. Expected to increase land values 8 to 12% for adjacent parcels.'},
+      {tag:'MLS',tagClass:'tag-mls',time:'12h ago',text:'Comparable sale: 8 unit building at 965 Queen St E closed at $2.6M ($325K/unit). Cap rate at close: 4.9%. Previous sale in 2021 was $2.1M.'}
+    ],
+    synthesis: `<p><strong>Leslieville Market Summary</strong> &mdash; The neighborhood is showing classic <span class="highlight">late cycle softening signals</span>. Asking prices are still climbing at 4.2% quarter over quarter, but days on market have increased from 12 to 18, suggesting buyer hesitation. Three new condo developments (847 total units) will add <span class="highlight">significant rental supply pressure</span> starting 2028. However, the potential Carlaw streetcar stop and Queen St E rezoning create a <span class="highlight">medium term upside catalyst</span> for properties within 500m of the corridor. Reddit sentiment on livability remains positive despite infrastructure complaints. <strong>Net assessment:</strong> hold existing positions, selectively acquire walkups below $300K per unit where transit improvements will drive rent growth.</p>`
+  },
+  beaches: {
+    metrics: [{v:'$1.12M',l:'Avg Ask Price',d:'+6.1% QoQ',c:'up'},{v:'14',l:'Days on Market',d:'-2 days',c:'up'},{v:'4.6%',l:'Avg Cap Rate',d:'-0.2%',c:'down'},{v:'98.7%',l:'Occupancy',d:'+0.4%',c:'up'}],
+    sourcesLeft: [
+      {tag:'MLS',tagClass:'tag-mls',time:'1h ago',text:'New listing: 12 unit building at 2180 Queen St E listed at $3.2M. Cap rate 5.1% based on current rents. Building is well maintained, recent roof replacement (2023).'},
+      {tag:'News',tagClass:'tag-news',time:'8h ago',text:'BlogTO feature: "The Beaches sees highest foot traffic increase in East Toronto" citing new restaurant cluster on Queen E near Woodbine.'},
+      {tag:'Reddit',tagClass:'tag-reddit',time:'1d ago',text:'r/TorontoRealEstate: "Anyone else noticing The Beaches inventory is super tight?" — 89 comments, consensus is supply constrained market.'}
+    ],
+    sourcesRight: [
+      {tag:'Permits',tagClass:'tag-permits',time:'5d ago',text:'Only 1 new development application filed this quarter (34 unit mid rise at Woodbine and Queen). Neighborhood resistance groups are actively opposing density.'},
+      {tag:'Zoning',tagClass:'tag-zoning',time:'2d ago',text:'City staff report recommends maintaining current zoning restrictions along residential streets south of Queen. This limits new supply and supports existing property values.'},
+      {tag:'MLS',tagClass:'tag-mls',time:'4h ago',text:'Recent sale: 6 unit building on Hammersmith Ave closed at $1.85M, 12% above asking. Multiple offers within 5 days of listing.'}
+    ],
+    synthesis: `<p><strong>The Beaches Market Summary</strong> &mdash; This is a <span class="highlight">supply constrained seller's market</span>. Only one development application filed this quarter, and community opposition to density is keeping new supply out. Asking prices are up 6.1% with days on market falling, the inverse of what we see in Leslieville. Cap rates are compressing to 4.6%, which limits yield but reflects <span class="highlight">strong capital appreciation expectations</span>. The new 12 unit listing at $3.2M with a 5.1% cap rate is notably above the neighborhood average and warrants immediate analysis. <strong>Net assessment:</strong> aggressive buy signal for well maintained properties. The supply constraint is structural, not cyclical. Prioritize the 2180 Queen St E listing.</p>`
+  },
+  davisville: {
+    metrics: [{v:'$925K',l:'Avg Ask Price',d:'+2.8% QoQ',c:'up'},{v:'22',l:'Days on Market',d:'+4 days',c:'down'},{v:'4.9%',l:'Avg Cap Rate',d:'+0.1%',c:'up'},{v:'96.8%',l:'Occupancy',d:'-0.3%',c:'down'}],
+    sourcesLeft: [
+      {tag:'MLS',tagClass:'tag-mls',time:'3h ago',text:'12 unit walkup at 48 Balliol St listed at $4.5M. Current rents averaging $1,850 per unit, estimated market rents $2,200 to $2,400. Significant rent upside opportunity.'},
+      {tag:'News',tagClass:'tag-news',time:'12h ago',text:'Globe and Mail: Midtown Toronto emerging as preferred location for young professionals priced out of downtown. Davisville cited as top neighborhood for transit access and walkability.'},
+      {tag:'Permits',tagClass:'tag-permits',time:'4d ago',text:'Two mid rise developments (combined 280 units) approved on Yonge north of Davisville station. Completion expected 2028. Will add rental competition.'}
+    ],
+    sourcesRight: [
+      {tag:'Reddit',tagClass:'tag-reddit',time:'5h ago',text:'r/askTO thread: "Best neighborhoods for families moving from downtown?" — Davisville mentioned in 14 of top 20 responses. Positive sentiment on schools, parks, safety.'},
+      {tag:'Zoning',tagClass:'tag-zoning',time:'1w ago',text:'City planning study recommends expanding mixed use zoning along Mt Pleasant Rd. If adopted, could unlock development potential for existing low rise commercial properties.'},
+      {tag:'MLS',tagClass:'tag-mls',time:'6h ago',text:'Comparable sale: 10 unit building on Merton St closed at $3.9M ($390K/unit). Buyer is value add operator planning unit renovations and rent increases.'}
+    ],
+    synthesis: `<p><strong>Davisville Market Summary</strong> &mdash; A <span class="highlight">fundamentally strong submarket</span> with moderate pricing growth and meaningful rent upside potential. The 12 unit walkup at 48 Balliol represents the classic value add opportunity: current rents are 18 to 23% below market, creating <span class="highlight">$50,400 to $79,200 in annual rent upside</span> through unit renovations and lease turnover. Two new developments will add supply in 2028, but Davisville's transit advantage (direct subway access) and family appeal provide durable demand. The Merton St comp at $390K per unit sets a useful benchmark. <strong>Net assessment:</strong> strong buy for value add strategies. The Balliol listing at $375K per unit with 20%+ rent gap is compelling.</p>`
+  },
+  liberty: {
+    metrics: [{v:'$780K',l:'Avg Ask Price',d:'+1.2% QoQ',c:'up'},{v:'28',l:'Days on Market',d:'+11 days',c:'down'},{v:'5.4%',l:'Avg Cap Rate',d:'+0.5%',c:'up'},{v:'94.1%',l:'Occupancy',d:'-2.1%',c:'down'}],
+    sourcesLeft: [
+      {tag:'MLS',tagClass:'tag-mls',time:'5h ago',text:'Inventory surging: 8 multi-family listings active in Liberty Village, up from 3 at this time last year. Sellers appear to be exiting ahead of new supply.'},
+      {tag:'News',tagClass:'tag-news',time:'2d ago',text:'Financial Post: "Liberty Village condo glut deepens as investor landlords list en masse." Article cites 14% of units in some buildings now investor owned and being sold.'},
+      {tag:'Reddit',tagClass:'tag-reddit',time:'3h ago',text:'r/TorontoRenting: "Liberty Village has the most availability I have seen in 5 years." Thread highlights rental concessions including 1 to 2 months free rent.'}
+    ],
+    sourcesRight: [
+      {tag:'Permits',tagClass:'tag-permits',time:'1w ago',text:'4 active development sites with combined 2,100 units under construction or approved. Liberty Village will see a 22% increase in total housing stock by 2029.'},
+      {tag:'Zoning',tagClass:'tag-zoning',time:'3d ago',text:'City council approved additional density bonusing for the East Liberty corridor. Developers can add 3 to 5 additional floors in exchange for community benefits.'},
+      {tag:'MLS',tagClass:'tag-mls',time:'1d ago',text:'Price reduction alert: 16 unit building at 85 Hanna Ave reduced from $4.8M to $4.35M after 45 days on market. Second reduction in 30 days.'}
+    ],
+    synthesis: `<p><strong>Liberty Village Market Summary</strong> &mdash; <span class="highlight">Clear oversupply conditions</span> are developing. Inventory has nearly tripled year over year, days on market jumped to 28 days (highest in East/West Toronto), and occupancy has dropped below 95% for the first time since 2020. The investor exodus reported by the Financial Post aligns with what we see in listing data: properties with multiple price reductions. With 2,100 additional units in the pipeline, the supply pressure will <span class="highlight">intensify through 2029</span>. Cap rates are expanding (5.4%), which could represent a buying opportunity for patient capital, but only if you can withstand 2 to 3 years of rental softness. <strong>Net assessment:</strong> avoid new acquisitions unless pricing drops below $280K per unit. Monitor the Hanna Ave listing for further reductions.</p>`
+  }
+};
+
+function switchNeighborhood(name, btn) {
+  document.querySelectorAll('.bb-nb-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const d = neighborhoodData[name];
+  
+  // Update metrics
+  const metricsHtml = d.metrics.map(m => `<div class="bb-metric"><div class="bb-metric-val">${m.v}</div><div class="bb-metric-label">${m.l}</div><div class="bb-metric-delta delta-${m.c}">${m.d}</div></div>`).join('');
+  document.getElementById('bbMetrics').innerHTML = metricsHtml;
+  
+  // Update sources
+  const srcHtml = (sources) => sources.map(s => `<div class="bb-source"><div class="bb-source-header"><span class="bb-source-tag ${s.tagClass}">${s.tag}</span><span class="bb-source-time">${s.time}</span></div><p>${s.text}</p></div>`).join('');
+  document.getElementById('bbSourcesLeft').innerHTML = `<div class="bb-panel-title"><span class="bb-live"></span>Live Sources</div>` + srcHtml(d.sourcesLeft);
+  document.getElementById('bbSourcesRight').innerHTML = `<div class="bb-panel-title"><span class="bb-live"></span>Analysis Feed</div>` + srcHtml(d.sourcesRight);
+  document.getElementById('bbSynthesis').innerHTML = d.synthesis;
+}
+
+// ===== TOOL 3: DOCUMENT INTELLIGENCE =====
+const docData = {
+  condo: {
+    name: 'Q4 2025 Board Package — 180 Broadview Ave',
+    meta: '42 pages / 3.8 MB / Uploaded just now',
+    pages: '42 pages of dense financial and operational data',
+    preview: `CONDOMINIUM CORPORATION NO. 1847<br>QUARTERLY BOARD MEETING PACKAGE<br>Q4 2025<br><br>TABLE OF CONTENTS<br>1. Financial Statements ...................... 3<br>2. Reserve Fund Study Update ................ 8<br>3. Maintenance Report ....................... 14<br>4. Insurance Renewal ........................ 19<br>5. Special Assessment Proposal .............. 23<br>6. Property Management Report ............... 28<br>7. Legal Matters ............................ 33<br>8. Upcoming Capital Projects ................ 37<br><br>FINANCIAL STATEMENTS<br>Operating Budget vs Actual YTD...<br>The corporation recorded total revenues of $847,320 against budgeted revenues of $862,000, representing a shortfall of $14,680 or 1.7%. Operating expenses totaled $891,450 against a budget of $834,000, resulting in an operating deficit of $44,130...`,
+    badge: '5 findings / 12 sec',
+    findings: [
+      {sev:'high',title:'Reserve Fund 41% Underfunded',desc:'Current balance of $342,800 against a required $580,000. Morrison Hershfield recommends a 50% increase in monthly contributions starting Q1 2026. This creates immediate special assessment risk if any major capital expenditure arises before the gap is closed.',cite:'Pages 8 to 13, Reserve Fund Study section'},
+      {sev:'high',title:'Operating Deficit of $44,130',desc:'Expenses exceeded budget by 6.9%, driven primarily by $38,200 in unplanned plumbing repairs. The main stack issue may indicate broader infrastructure aging that could generate recurring unbudgeted costs.',cite:'Pages 3 to 7, Financial Statements'},
+      {sev:'medium',title:'Special Assessment Under Discussion',desc:'Board is considering a $1,200 per unit special assessment to address the reserve fund shortfall. This would directly impact your holding costs across all units in this building. No vote date set yet.',cite:'Pages 23 to 27, Special Assessment Proposal'},
+      {sev:'medium',title:'Insurance Premium Increase of 23%',desc:'Renewal quote from Aviva shows premiums rising from $67,400 to $82,900 annually. The board has not yet sourced alternative quotes. This increase will flow through to condo fees.',cite:'Pages 19 to 22, Insurance Renewal'},
+      {sev:'low',title:'Elevator Modernization Scheduled for 2027',desc:'Capital project estimated at $185,000. Currently in the reserve fund plan but given the funding gap, this may trigger an additional special assessment or be deferred, impacting building quality.',cite:'Pages 37 to 40, Upcoming Capital Projects'}
+    ],
+    actions: ['Attend the next board meeting to vote against the special assessment until alternative cost reduction measures are explored','Request that the board obtain at least two additional insurance quotes before the renewal deadline','Factor the projected condo fee increase (estimated 12 to 15%) into your unit level pro formas for 2026','Commission an independent plumbing assessment to determine if the main stack issue is systemic']
+  },
+  lease: {
+    name: 'Residential Lease — Unit 4B, 42 Carlaw Ave',
+    meta: '18 pages / 1.2 MB / Uploaded just now',
+    pages: '18 pages including schedules and addenda',
+    preview: `ONTARIO STANDARD FORM LEASE<br>RESIDENTIAL TENANCY AGREEMENT<br><br>PARTIES:<br>Landlord: Lynn Investments Ltd.<br>Tenant: James & Margaret Chen<br>Unit: 4B, 42 Carlaw Avenue, Toronto ON M4M 2R8<br><br>TERM: March 1, 2024 to February 28, 2025<br>RENT: $1,775.00 per month<br><br>SCHEDULE A: ADDITIONAL TERMS<br>1. Tenant responsible for hydro (separately metered)<br>2. One parking space included (#B12, underground)<br>3. No smoking anywhere on premises...<br>4. Tenant may install window coverings...<br><br>SCHEDULE B: MAINTENANCE AND REPAIRS<br>The Landlord shall maintain the premises in a good state of repair...<br><br>ADDENDUM: PET AGREEMENT<br>Tenant is permitted one domestic cat...`,
+    badge: '4 findings / 8 sec',
+    findings: [
+      {sev:'high',title:'Lease Expired, Now Month to Month',desc:'The fixed term ended February 28, 2025. Tenant is currently on a statutory month to month tenancy. You cannot increase rent until you issue a proper N1 notice with 90 days written notice. Every month of delay at the current $1,775 costs you $400 versus market rate.',cite:'Lease Term section, Page 1'},
+      {sev:'medium',title:'Below Market Rent by $400/Month',desc:'Current rent of $1,775 is approximately 18% below the current market rate of $2,175 for comparable 1BR+den units in the Carlaw corridor. On a month to month tenancy, the annual guideline increase (2.5%) would only bring rent to $1,819. Full market adjustment requires turnover.',cite:'Rent section cross referenced with MLS rental data'},
+      {sev:'medium',title:'Parking Included at No Additional Charge',desc:'Underground parking spot #B12 is bundled into the lease at no separate charge. Current market rate for underground parking in this area is $175 to $200 per month. On renewal or turnover, this should be separated and charged independently.',cite:'Schedule A, Section 2'},
+      {sev:'low',title:'Pet Agreement May Limit Renovation Options',desc:'The pet addendum permits one cat. This is standard, but if you plan unit renovations during tenancy (to justify a rent increase via AGI application), pet damage repair costs would fall to the landlord unless documented as exceeding normal wear.',cite:'Addendum: Pet Agreement'}
+    ],
+    actions: ['Issue N1 rent increase notice immediately for the maximum guideline amount (2.5%), effective 90 days from service','Begin planning for unit turnover: prepare renovation scope and cost estimate to capture the full $400/month rent gap on next vacancy','Separate parking from the lease on any renewal or new tenancy, pricing it at $175 to $200 per month','Document current unit condition with photos before any renovation work to establish baseline for pet damage claims']
+  },
+  financial: {
+    name: '2025 Annual Financial Statement — Lynn Investments Ltd',
+    meta: '36 pages / 2.4 MB / Uploaded just now',
+    pages: '36 pages of consolidated financial reporting',
+    preview: `LYNN INVESTMENTS LTD.<br>CONSOLIDATED FINANCIAL STATEMENTS<br>FOR THE YEAR ENDED DECEMBER 31, 2025<br><br>PREPARED BY: KMG PARTNERS LLP<br>CHARTERED PROFESSIONAL ACCOUNTANTS<br><br>CONTENTS<br>Independent Review Engagement Report .... 2<br>Consolidated Balance Sheet .............. 4<br>Consolidated Income Statement ........... 6<br>Statement of Changes in Equity .......... 8<br>Statement of Cash Flows ................. 10<br>Notes to Financial Statements ........... 12<br>Schedule of Rental Properties ........... 28<br>Debt Maturity Schedule .................. 32<br><br>CONSOLIDATED INCOME STATEMENT<br>Total Revenue: $1,847,200<br>Operating Expenses: ($1,166,400)<br>Net Operating Income: $680,800<br>Interest Expense: ($412,300)<br>Depreciation: ($186,400)<br>Net Income Before Tax: $82,100...`,
+    badge: '5 findings / 15 sec',
+    findings: [
+      {sev:'high',title:'Debt Service Coverage Ratio at 1.12x',desc:'With NOI of $680,800 and total debt service of $607,500, your DSCR is 1.12x. Most lenders require a minimum of 1.20x for covenant compliance. You are $48,600 in annual NOI away from a potential covenant breach. Any additional expense shock could trigger lender intervention.',cite:'Pages 6, 10, 32 cross referenced'},
+      {sev:'high',title:'$2.1M Mortgage Maturing in 8 Months',desc:'The mortgage on 42 Carlaw Ave ($2.1M balance) matures October 2026. At current 5 year fixed rates (5.4% vs your existing 3.2%), monthly payments would increase by approximately $2,800, further compressing your DSCR to an estimated 1.04x.',cite:'Pages 32 to 34, Debt Maturity Schedule'},
+      {sev:'medium',title:'Net Income Margin of Only 4.4%',desc:'Net income before tax of $82,100 on $1.85M revenue is thin. After removing depreciation (a non cash expense), cash flow is adequate, but the margin leaves no room for unexpected costs. The portfolio is operationally leveraged.',cite:'Page 6, Income Statement'},
+      {sev:'medium',title:'180 Broadview Negative Cash Flow',desc:'Per the property schedule, 180 Broadview generated negative cash flow of ($18,400) after debt service in 2025. This property is being subsidized by cash flow from the other five assets. This drag has worsened year over year.',cite:'Pages 28 to 31, Schedule of Rental Properties'},
+      {sev:'low',title:'Review Engagement, Not Full Audit',desc:'Financial statements were prepared under a review engagement, not a full audit. If you plan to seek new financing or bring on investors, lenders and partners will likely require audited statements, which will cost an additional $8,000 to $12,000.',cite:'Pages 2 to 3, Review Engagement Report'}
+    ],
+    actions: ['Begin mortgage renewal discussions for the 42 Carlaw refinancing immediately to lock in the best available rate before October','Model the impact of a 5.4% rate on your portfolio DSCR and prepare a contingency plan if it drops below 1.20x','Develop a specific turnaround plan for 180 Broadview or begin evaluating disposition to eliminate the cash flow drag','Upgrade to audited financial statements before any capital raise or refinancing negotiation']
+  }
+};
+
+function switchDoc(key, btn) {
+  document.querySelectorAll('.doc-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const d = docData[key];
+  document.getElementById('docFileName').textContent = d.name;
+  document.getElementById('docFileMeta').textContent = d.meta;
+  document.getElementById('docPreview').innerHTML = d.preview;
+  document.getElementById('docPageCount').textContent = d.pages;
+  
+  const findingsHtml = d.findings.map(f => `<div class="doc-finding"><span class="doc-finding-severity severity-${f.sev}"></span><h5>${f.title}</h5><p>${f.desc}</p><div class="citation">${f.cite}</div></div>`).join('');
+  const actionsHtml = d.actions.map(a => `<div class="doc-action-item"><div class="action-bullet"></div><span>${a}</span></div>`).join('');
+  
+  document.getElementById('docFindings').innerHTML = findingsHtml;
+  document.querySelector('.doc-action-items').innerHTML = `<h5>Recommended Actions</h5>` + actionsHtml;
+  document.querySelector('.doc-analysis-badge').textContent = d.badge;
+}
+
+// ===== TOOL 4: PROACTIVE ALERTS =====
+const alerts = [
+  {type:'opportunity',typeLabel:'Opportunity',typeClass:'type-opportunity',time:'12 min ago',title:'New 12 Unit Listing in The Beaches at $3.2M',desc:'Cap rate 5.1% based on in place rents, above your 4.8% threshold. Building is well maintained with recent roof (2023). Current rents average $1,890 per unit, estimated market is $2,175. This is a value add play with 15% rent upside.',actions:['Pull comps and model it','Dismiss']},
+  {type:'action',typeLabel:'Action Required',typeClass:'type-action',time:'2h ago',title:'Unit 4B Lease Expires in 45 Days, Tenant Unresponsive',desc:'James & Margaret Chen at 42 Carlaw Ave 4B have not responded to two renewal emails sent on Jan 28 and Feb 8. Current rent $1,775 is $400 below market. If they vacate, estimated turnover cost is $4,800 plus 30 to 45 days vacancy.',actions:['Draft renewal offer','Schedule follow up call']},
+  {type:'risk',typeLabel:'Risk Alert',typeClass:'type-risk',time:'4h ago',title:'DSCR Approaching Covenant Threshold',desc:'Your portfolio debt service coverage ratio has declined to 1.12x. Lender covenant requires 1.20x minimum. The 42 Carlaw mortgage renewal in October at projected rates would push DSCR to 1.04x. Recommend proactive lender discussion.',actions:['Model refinancing scenarios','Review covenant terms']},
+  {type:'insight',typeLabel:'Market Insight',typeClass:'type-insight',time:'6h ago',title:'Liberty Village Showing Distressed Seller Signals',desc:'8 multi-family listings active versus 3 at this time last year. Two properties have had multiple price reductions. 16 unit at 85 Hanna reduced from $4.8M to $4.35M. Inventory growth plus price cuts suggest motivated sellers entering the market.',actions:['Monitor for further reductions','Set price alert at $4.0M']},
+  {type:'opportunity',typeLabel:'Opportunity',typeClass:'type-opportunity',time:'Yesterday',title:'Zoning Change Creates Value Uplift Near Your Properties',desc:'OMB ruling allows mixed use rezoning on Queen St E between Coxwell and Woodbine. Your properties at 88 Pape and 560 Kingston are within the impact zone. Estimated land value increase of 8 to 12% for adjacent parcels. This may be worth reflecting in your portfolio valuation.',actions:['Update property valuations','Review development potential']},
+  {type:'action',typeLabel:'Action Required',typeClass:'type-action',time:'Yesterday',title:'Insurance Renewal Deadline Approaching for 180 Broadview',desc:'The Aviva quote shows a 23% premium increase ($67,400 to $82,900). No alternative quotes have been sourced by the condo board. The renewal deadline is March 15. If you want to push for competitive quotes, you need to raise this at the next board meeting.',actions:['Draft board communication','Find alternative brokers']},
+  {type:'insight',typeLabel:'Market Insight',typeClass:'type-insight',time:'2 days ago',title:'Davisville Rent Growth Outpacing East Toronto',desc:'Average asking rents in Davisville increased 8.2% year over year versus 4.1% for East Toronto overall. The neighborhood is benefiting from young professional migration out of downtown. Your portfolio has no Davisville exposure. The 48 Balliol listing may be worth evaluating as an entry point.',actions:['Analyze Balliol listing','Add Davisville to watchlist']}
 ];
 
-function findMatches(){
-  const budget=+document.getElementById('match-budget').value;
-  const area=document.getElementById('match-area').value;
-  const beds=+document.getElementById('match-beds').value;
-  const feature=document.getElementById('match-features').value;
-  const name=document.getElementById('match-name').value||'Your Client';
-
-  const scored=listings.map(l=>{
-    let s=50;
-    if(l.price<=budget)s+=25;else if(l.price<=budget*1.1)s+=10;else s-=15;
-    if(area==='anywhere'||l.area===area)s+=20;
-    if(l.beds>=beds)s+=10;
-    if(feature!=='none'&&l.features.includes(feature))s+=15;
-    l.score=Math.min(99,Math.max(10,s));
-    return l;
-  }).sort((a,b)=>b.score-a.score).slice(0,5);
-
-  document.getElementById('match-results').innerHTML=`<h3 style="color:#fff;margin-bottom:1rem;font-size:1rem">Top Matches for ${name}</h3>`+scored.map(l=>`
-    <div class="match-card">
-      <div class="match-score ${l.score>=80?'high':'med'}">${l.score}%</div>
-      <h4>${l.addr}</h4>
-      <p class="match-addr">${l.desc}</p>
-      <div class="match-details">
-        <div class="match-detail"><strong>${fmtCur(l.price)}</strong></div>
-        <div class="match-detail"><strong>${l.beds}</strong> bed</div>
-        <div class="match-detail"><strong>${l.baths}</strong> bath</div>
-        <div class="match-detail"><strong>${fmt(l.sqft)}</strong> sqft</div>
-        <div class="match-detail">${l.features.map(f=>'#'+f).join(' ')}</div>
+function renderAlerts() {
+  const feed = document.getElementById('alertFeed');
+  alerts.forEach((a, i) => {
+    const div = document.createElement('div');
+    div.className = `alert-item alert-${a.type}`;
+    div.innerHTML = `
+      <div class="alert-top">
+        <span class="alert-type ${a.typeClass}">${a.typeLabel}</span>
+        <span class="alert-time">${a.time}</span>
       </div>
-    </div>
-  `).join('');
+      <div class="alert-content">
+        <h4>${a.title}</h4>
+        <p>${a.desc}</p>
+      </div>
+      <div class="alert-actions">
+        ${a.actions.map((act, j) => `<button class="alert-btn ${j === 0 ? 'alert-btn-primary' : 'alert-btn-secondary'}">${act}</button>`).join('')}
+      </div>
+    `;
+    feed.appendChild(div);
+    setTimeout(() => div.classList.add('visible'), 150 * i);
+  });
+}
+
+// Observe alerts section
+const alertObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      renderAlerts();
+      alertObserver.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.1});
+alertObserver.observe(document.getElementById('alertFeed'));
+
+// ===== TOOL 5: DEAL MEMO =====
+function generateMemo() {
+  const output = document.getElementById('memoOutput');
+  const desc = document.getElementById('memoDesc').value || '12 unit walkup, Davisville';
+  const price = document.getElementById('memoPrice').value || '$4,500,000';
+  
+  output.classList.add('generating');
+  output.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:400px;color:rgba(0,0,0,.3);font-size:14px">Pulling market data, finding comparables, modeling financials...</div>';
+  
+  setTimeout(() => {
+    output.classList.remove('generating');
+    const memoContent = `
+      <div class="memo-letterhead">
+        <h2>Investment Memo</h2>
+        <p>Lynn Investments Ltd. / Confidential</p>
+      </div>
+      
+      <div class="memo-section">
+        <h3>Executive Summary</h3>
+        <p>This memo evaluates the acquisition of a ${desc} with an asking price of ${price}. Based on our analysis of comparable transactions, current market conditions, and rent optimization potential, we believe this property represents a <strong>compelling value add opportunity</strong> with an estimated 22% return on invested capital over a 5 year hold period. We recommend proceeding to due diligence with an initial offer of $4,150,000.</p>
+      </div>
+      
+      <div class="memo-section">
+        <h3>Property Overview</h3>
+        <div class="memo-metric-row"><span class="label">Description</span><span class="value">${desc}</span></div>
+        <div class="memo-metric-row"><span class="label">Asking Price</span><span class="value">${price}</span></div>
+        <div class="memo-metric-row"><span class="label">Price Per Unit</span><span class="value">$375,000</span></div>
+        <div class="memo-metric-row"><span class="label">Estimated Current NOI</span><span class="value">$216,000</span></div>
+        <div class="memo-metric-row"><span class="label">Cap Rate (Asking)</span><span class="value">4.8%</span></div>
+        <div class="memo-metric-row"><span class="label">GRM</span><span class="value">14.2x</span></div>
+      </div>
+      
+      <div class="memo-section">
+        <h3>Market Context</h3>
+        <p>Davisville is experiencing above average rent growth of 8.2% year over year, driven by young professional migration from downtown Toronto. The neighborhood benefits from direct subway access (Davisville station), strong school ratings, and a walkable retail corridor along Mt Pleasant Road. Two mid rise developments (280 combined units) are in the pipeline for 2028, which will add competition but also signal neighborhood desirability. Average asking prices for multi-family in the area have increased 2.8% quarter over quarter, with days on market at 22 days.</p>
+      </div>
+      
+      <div class="memo-section">
+        <h3>Comparable Transactions</h3>
+        <div class="memo-metric-row"><span class="label">10 unit, Merton St (Nov 2025)</span><span class="value">$3.9M / $390K per unit / 4.7% cap</span></div>
+        <div class="memo-metric-row"><span class="label">8 unit, Balliol St (Sep 2025)</span><span class="value">$2.96M / $370K per unit / 5.0% cap</span></div>
+        <div class="memo-metric-row"><span class="label">14 unit, Mt Pleasant (Jul 2025)</span><span class="value">$5.32M / $380K per unit / 4.9% cap</span></div>
+        <div class="memo-metric-row"><span class="label">Comp Average</span><span class="value">$380K per unit / 4.87% cap</span></div>
+        <p style="margin-top:12px">At $375,000 per unit, the subject property is priced slightly below the comparable average, suggesting fair to favorable pricing. The 4.8% cap rate on asking is marginally below the comp average of 4.87%, reflecting the asking premium.</p>
+      </div>
+      
+      <div class="memo-section">
+        <h3>Rent Upside Analysis</h3>
+        <div class="memo-metric-row"><span class="label">Current Average Rent</span><span class="value">$1,850/month per unit</span></div>
+        <div class="memo-metric-row"><span class="label">Estimated Market Rent</span><span class="value">$2,250/month per unit</span></div>
+        <div class="memo-metric-row"><span class="label">Rent Gap</span><span class="value">$400/month per unit (21.6%)</span></div>
+        <div class="memo-metric-row"><span class="label">Total Annual Upside (at full occupancy)</span><span class="value">$57,600</span></div>
+        <div class="memo-metric-row"><span class="label">Renovation Cost (per unit estimate)</span><span class="value">$18,000 to $25,000</span></div>
+        <div class="memo-metric-row"><span class="label">Total Renovation Budget</span><span class="value">$216,000 to $300,000</span></div>
+        <p style="margin-top:12px">Assuming a 3 year lease turnover cycle and $22,000 average renovation cost per unit, the stabilized NOI after full rent optimization would be approximately $273,600, representing a <strong>5.8% cap rate on the $4.5M asking price</strong> or a <strong>6.5% yield on total cost</strong> including renovations.</p>
+      </div>
+      
+      <div class="memo-section">
+        <h3>Risk Factors</h3>
+        <p><strong>Interest Rate Exposure:</strong> At a 75% LTV acquisition ($3.375M mortgage at 5.4%), monthly debt service would be approximately $20,400. A 100 basis point rate increase would add $2,100 per month, compressing returns significantly.</p>
+        <p style="margin-top:8px"><strong>Renovation Execution:</strong> Achieving market rents requires unit by unit renovation as leases turn. In a rent controlled environment, occupied units can only receive the annual guideline increase (2.5% in 2026). Full rent optimization may take 3 to 5 years.</p>
+        <p style="margin-top:8px"><strong>New Supply:</strong> 280 new rental units are in the Davisville pipeline for 2028. While the neighborhood can likely absorb this supply, it may moderate rent growth from the current 8.2% pace.</p>
+        <p style="margin-top:8px"><strong>Building Condition:</strong> Walkup buildings of this vintage (likely 1960s to 1970s) may have deferred maintenance in plumbing, electrical, or envelope systems. A building condition assessment is essential during due diligence.</p>
+      </div>
+      
+      <div class="memo-section">
+        <h3>Recommendation</h3>
+        <div class="memo-rec">
+          <p><strong>Proceed to due diligence.</strong> This property offers a well located value add opportunity in a submarket with strong fundamentals. The 21.6% rent gap provides meaningful upside, and the per unit pricing is in line with recent comparables. We recommend an initial offer of <strong>$4,150,000</strong> ($346K per unit), reflecting the renovation capital required and providing a margin of safety. Key due diligence items: building condition assessment, rent roll verification, utility cost review, and environmental Phase I. Target close within 60 days of accepted offer.</p>
+        </div>
+      </div>
+      
+      <div style="text-align:center;padding-top:32px;border-top:1px solid #e5e5e5;margin-top:16px">
+        <p style="font-size:11px;color:rgba(0,0,0,.3);letter-spacing:1px;text-transform:uppercase">Generated by AI Agent / Lynn Investments Ltd / ${new Date().toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'})}</p>
+      </div>
+    `;
+    
+    // Streaming effect
+    output.innerHTML = '';
+    const wrapper = document.createElement('div');
+    output.appendChild(wrapper);
+    
+    const sections = memoContent.split('</div>');
+    let idx = 0;
+    function addSection() {
+      if (idx < sections.length) {
+        wrapper.innerHTML += sections[idx] + '</div>';
+        idx++;
+        output.scrollTop = output.scrollHeight;
+        setTimeout(addSection, 120);
+      }
+    }
+    addSection();
+    
+  }, 2000);
 }
 </script>
 </body>
